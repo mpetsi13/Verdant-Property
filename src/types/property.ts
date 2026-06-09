@@ -1,3 +1,5 @@
+export type PropertyStatus = "available" | "under_offer";
+
 export interface Property {
   id: string;
   title: string;
@@ -8,4 +10,6 @@ export interface Property {
   saft: number;
   imageUrl: string;
   description: string;
+  status: PropertyStatus;
+  rentMonthly: number;
 }

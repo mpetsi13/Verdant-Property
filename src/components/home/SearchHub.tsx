@@ -8,7 +8,7 @@ type SearchTab = "buy" | "rent" | "valuation";
 const TABS: { id: SearchTab; label: string }[] = [
   { id: "buy", label: "Buy" },
   { id: "rent", label: "Rent" },
-  { id: "valuation", label: "Valuation" },
+  { id: "valuation", label: "Instant Valuation" },
 ];
 
 const MIN_BEDS_OPTIONS = [
@@ -32,9 +32,13 @@ const MAX_PRICE_OPTIONS = [
 ];
 
 const fieldClass =
-  "w-full bg-transparent px-4 py-4 text-sm text-white/90 placeholder:text-white/50 focus:outline-none";
+  "w-full bg-transparent px-4 py-4 text-sm text-white placeholder:text-white/80 focus:outline-none";
 
-export default function SearchHub() {
+interface SearchHubProps {
+  compact?: boolean;
+}
+
+export default function SearchHub({ compact = false }: SearchHubProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<SearchTab>("buy");
   const [location, setLocation] = useState("");
@@ -55,14 +59,18 @@ export default function SearchHub() {
   }
 
   return (
-    <div className="w-full max-w-4xl border border-white/10 bg-slate-950/40 p-6 backdrop-blur-xl md:p-8">
+    <div
+      className={`w-full border border-white/10 bg-slate-950/40 p-6 backdrop-blur-xl md:p-8 ${
+        compact ? "max-w-md" : "max-w-4xl"
+      }`}
+    >
       <div className="grid w-full grid-cols-3 border-b border-white/10">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`border-r border-white/10 py-4 text-center text-xs uppercase tracking-widest transition-colors last:border-r-0 ${
+            className={`border-r border-white/10 px-1 py-4 text-center text-[10px] uppercase tracking-widest transition-colors last:border-r-0 sm:text-xs ${
               activeTab === tab.id
                 ? "bg-white/10 font-medium text-white"
                 : "text-white/50 hover:bg-white/5 hover:text-white/80"

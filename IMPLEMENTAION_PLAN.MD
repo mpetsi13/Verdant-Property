@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Verdant Property** is a luxury real estate platform built with an elite, editorial aesthetic. The design system centres on the **Alabaster & Slate** palette — ultra-premium off-white surfaces paired with deep matte slate typography — complemented by a native dark glassmorphism search hub, Verdant Digital Concierge, and a dynamic property grid layout switcher.
+**Verdant Property** is a luxury real estate platform built with an elite, editorial aesthetic. The design system centres on the **Alabaster & Slate** palette, a split-screen hero featuring a bespoke luxury kitchen photograph, industry-standard header utilities, accreditation badges, and advanced property card metrics with shortlist/compare functionality.
 
 ## Tech Stack
 
@@ -19,28 +19,31 @@
 ```
 Verdant Property/
 ├── IMPLEMENTAION_PLAN.MD
-├── tailwind.config.ts
-├── next.config.ts
-├── package.json
+├── public/
+│   └── images/
+│       └── hero-kitchen.png       # Bespoke luxury kitchen hero asset
 ├── src/
 │   ├── app/
-│   │   ├── globals.css            # Alabaster & Slate theme + search utilities
-│   │   ├── layout.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx             # ShortlistProvider wrapper
 │   │   └── page.tsx
 │   ├── components/
 │   │   ├── concierge/
-│   │   │   └── ConciergeDrawer.tsx  # Slide-out AI concierge panel
+│   │   │   └── ConciergeDrawer.tsx
 │   │   ├── home/
-│   │   │   ├── Hero.tsx
-│   │   │   ├── SearchHub.tsx        # Dark glassmorphism hero search
-│   │   │   └── PropertyGrid.tsx     # Filterable grid + layout switcher
+│   │   │   ├── Hero.tsx           # Split layout + kitchen BG
+│   │   │   ├── AccreditationBadges.tsx
+│   │   │   ├── SearchHub.tsx
+│   │   │   └── PropertyGrid.tsx
 │   │   ├── layout/
-│   │   │   ├── Header.tsx           # Centered masthead nav
+│   │   │   ├── Header.tsx         # Utilities + nav capsules
 │   │   │   └── Footer.tsx
 │   │   ├── property/
-│   │   │   └── PropertyCard.tsx
+│   │   │   └── PropertyCard.tsx   # Status, rent, compare
 │   │   └── ui/
 │   │       └── BackToTop.tsx
+│   ├── context/
+│   │   └── ShortlistContext.tsx
 │   ├── data/
 │   │   └── properties.json
 │   ├── lib/
@@ -50,136 +53,104 @@ Verdant Property/
 │   │   └── theme.ts
 │   └── types/
 │       └── property.ts
-└── public/
 ```
 
 ## Design System — Alabaster & Slate
 
-### Colour Palette
-
 | Token | Value | Usage |
 |-------|-------|-------|
-| `alabaster` | `#fdfdfc` | Page body, sections below hero, concierge panel |
-| `slate-900` | Tailwind `#0f172a` | Primary typography, headings, nav (scrolled) |
-| `slate-600` | Tailwind `#475569` | Subtext, specs, labels, secondary nav |
-| `slate-500` | Tailwind default | Price labels, layout switcher label |
-| `slate-950/40` | — | Hero search hub glass background |
-| `charcoal` | `#0f172a` | Footer background |
-| `gold` | `#b8956a` | Hero accent rule only |
+| Alabaster | `#fdfdfc` | Page body below hero |
+| `slate-900` | Tailwind | Primary typography, headings |
+| `slate-600` | Tailwind | Subtext, specs, labels |
+| `slate-500` | Tailwind | Layout switcher label |
 
-### Typography Rules
+## Hero — Kitchen Asset & Split Layout
 
-| Element | Style |
-|---------|-------|
-| Body, headings, nav links, property titles | `text-slate-900` |
-| Labels, specs, subtext, descriptions | `text-slate-600` |
-| Section labels | `.text-label` — `text-xs uppercase tracking-[0.2em] text-slate-600` |
-| Masthead | Playfair Display, uppercase, `tracking-[0.25em]` |
+### Background Image
 
-### Page Background
+- **Asset:** `public/images/hero-kitchen.png` (luxury open-plan kitchen — wooden dining table, skylights, slate-gray island)
+- **Rendering:** `next/image` with `object-cover object-center`
 
-Everything below the hero uses alabaster (`bg-[#fdfdfc]`). Pure sterile white is avoided on the page body.
+### Contrast Layers
 
-## Global Navbar (Masthead)
+1. Global scrim: `from-black/60 via-black/30 to-black/50`
+2. Left vignette: `from-black/40 to-transparent`
+3. Copy plate: `bg-black/30 backdrop-blur-md rounded-xl border border-white/10`
 
-Desktop: three-column grid — Buy/Rent | **VERDANT PROPERTY** | About/AI Concierge
+### Desktop Split (`lg:`)
 
-- Scrolled state: `bg-[#fdfdfc]/95` with `text-slate-900` / `text-slate-600`
-- Over hero: transparent with white text
-- Mobile: centred brand + hamburger menu
+```
+┌─────────────────────────────────────────────────────┐
+│  [Copy + Badges]          [Search Console]          │
+│  lg:max-w-xl              lg:max-w-md                │
+│  lg:items-center          lg:justify-between        │
+└─────────────────────────────────────────────────────┘
+```
 
-## Hero
+- Mobile: stacked (copy first, search below)
+- Desktop: vertically centred two-column split
 
 ### Headline Copy
-
-Simple, welcoming language for instant clarity:
 
 - **Title:** "Find Your Next Beautiful Home."
 - **Subtext:** "We help you find, buy, or rent the best houses in the United Kingdom. Simple, clean, and made for you."
 
-### Text Readability
+### Accreditation Badges
 
-Two layers ensure white text never clashes with the background image:
+Below subtext: **ARLA Propertymark** · **NAEA** · **The Property Ombudsman**
 
-1. **Global scrim:** `bg-gradient-to-b from-black/70 via-black/40 to-transparent`
-2. **Text overlay box:** `bg-slate-950/30 backdrop-blur-md p-8 border border-white/10` wrapping headline and subtext
+Style: `text-[10px] uppercase tracking-widest text-white/50` with `border border-white/10`
 
-Headline uses `text-white`; subtext uses `text-white/90`.
+## Header Utilities
 
-### Native Dark Search Hub
+### Nav Legibility Capsules
 
-Container blends into hero photography:
-
-```
-bg-slate-950/40 backdrop-blur-xl border border-white/10
-```
-
-| Element | Style |
-|---------|-------|
-| Tabs (Buy / Rent / Valuation) | Full-width `grid grid-cols-3 w-full`, `text-center`, equal columns with `border-r border-white/10` dividers |
-| Active tab | `bg-white/10 font-medium text-white` |
-| Input placeholders | `placeholder:text-white/50` |
-| Field text | `text-white/90`, borderless |
-| Desktop dividers | `border-r border-white/20` |
-| Select arrows | Custom white SVG via `.search-select` utility |
-| Search button | `bg-white/90 text-slate-900` — light contrast on dark glass |
-
-Mobile: fields stack vertically with generous gap.
-
-### Search Behaviour
-
-URL params → `#properties` with client-side filtering via `src/lib/search.ts`.
-
-## Property Grid
-
-### Decluttered Cards
-
-- No descriptions on grid view
-- No image price badges
-- Hierarchy: uppercase price (`text-slate-600`) → serif title (`text-slate-900`) → specs row (`text-slate-600`)
-- Consistent `aspect-[4/3]` across all column layouts
-
-### Dynamic Layout Switcher
-
-Right-aligned above the grid, below section header:
+When not scrolled, left and right link groups wrapped in:
 
 ```
-View Layout:  [2]  [3]  [4]
+bg-white/10 backdrop-blur-md border border-white/5 px-4 py-2
 ```
 
-React state: `const [columns, setColumns] = useState(3)`
+Centred masthead remains outside capsules.
 
-| Selection | Grid Class |
-|-----------|------------|
-| 2 | `grid-cols-1 md:grid-cols-2` |
-| 3 | `grid-cols-1 md:grid-cols-3` |
-| 4 | `grid-cols-2 md:grid-cols-4` |
+### Left Utilities
 
-`PropertyCard` receives `columns` prop for responsive `sizes` optimisation.
+| Control | Options |
+|---------|---------|
+| Buy / Rent | Nav links |
+| Currency | GBP £, EUR €, USD $ (UI state) |
+| Language | EN, FR, DE (UI state) |
 
-## Verdant Digital Concierge
+### Right Utilities
 
-Renamed from "AI Adviser" to **AI Concierge** globally (navbar button + slide-out panel).
+| Control | Action |
+|---------|--------|
+| About | Anchor link |
+| AI Concierge | Opens ConciergeDrawer |
+| My Account | User icon → `#contact` |
+| Shortlist | Heart icon + dynamic badge count |
 
-| Viewport | Width |
-|----------|-------|
-| Mobile | Full width |
-| Desktop | `max-w-md` |
+## Search Hub
 
-- Panel: `bg-[#fdfdfc]`, `border-l border-slate-200`
-- Header: "VERDANT DIGITAL CONCIERGE" — serif, uppercase, tracked
-- Input: underline field (`border-b border-slate-300 focus:border-slate-900`)
-- Placeholder concierge responses (Phase 3: LLM integration)
+### Container
 
-## Back to Top
+`bg-slate-950/40 backdrop-blur-xl border border-white/10`
 
-- Alabaster glassmorphism: `bg-[#fdfdfc]/80 border-slate-200/80`
-- Fades in after 400px scroll
-- Square, bottom-right
+### Tabs (full-width grid)
+
+`grid grid-cols-3 w-full` — **BUY** · **RENT** · **INSTANT VALUATION**
+
+### Inputs
+
+- `text-white placeholder:text-white/80`
+- Desktop: `border-r border-white/20` dividers
+- Custom white select arrows via `.search-select`
 
 ## Property Data Schema
 
 ```typescript
+type PropertyStatus = "available" | "under_offer";
+
 interface Property {
   id: string;
   title: string;
@@ -189,55 +160,79 @@ interface Property {
   baths: number;
   saft: number;
   imageUrl: string;
-  description: string; // Detail pages only
+  description: string;
+  status: PropertyStatus;
+  rentMonthly: number;
 }
 ```
 
+### Rental Display
+
+`formatRentRates(rentMonthly)` → `£6,500 pm / £1,500 pw` (weekly = monthly / 4.33)
+
 ### Current Listings
 
-| ID | Location | Price |
-|----|----------|-------|
-| vp-001 | Kensington, London | £6,750,000 |
-| vp-002 | Chelsea, London | £4,250,000 |
-| vp-003 | Mayfair, London | £12,500,000 |
-| vp-004 | Cotswolds, Gloucestershire | £3,850,000 |
-| vp-005 | Richmond upon Thames, London | £2,950,000 |
-| vp-006 | Hampstead, London | £5,200,000 |
+| ID | Status | Rent/mo |
+|----|--------|---------|
+| vp-001 | available | £6,500 |
+| vp-002 | under_offer | £4,800 |
+| vp-003 | available | £12,000 |
+| vp-004 | available | £4,200 |
+| vp-005 | under_offer | £3,200 |
+| vp-006 | available | £5,500 |
+
+## Property Cards
+
+- **Status tag** (image overlay): Available (`bg-white/90`) or Under Offer (`bg-slate-900/80`)
+- **Compare checkbox** (top-right): toggles `ShortlistContext`
+- **Price** → **Title** → **Rent pm/pw** → **Specs**
+
+## Shortlist System
+
+`ShortlistContext` provides:
+
+- `toggleShortlist(id)`
+- `isShortlisted(id)`
+- `count` — displayed on header heart badge
+
+Wrapped in `layout.tsx` via `ShortlistProvider`.
+
+## Property Grid Layout Switcher
+
+`useState(3)` — options 2, 3, 4 columns:
+
+| Count | Grid Class |
+|-------|------------|
+| 2 | `grid-cols-1 md:grid-cols-2` |
+| 3 | `grid-cols-1 md:grid-cols-3` |
+| 4 | `grid-cols-2 md:grid-cols-4` |
+
+## Verdant Digital Concierge
+
+Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, underline input, placeholder responses.
 
 ## Phase 1 — Completed
 
-- [x] Next.js project scaffold
-- [x] Alabaster & Slate luxury colour system
-- [x] Centered masthead navbar with scroll-aware transparency
-- [x] Full-bleed hero with vertical scrim gradient
-- [x] Native dark glassmorphism hero search hub
-- [x] Decluttered editorial property grid
-- [x] Dynamic 2/3/4 column layout switcher
-- [x] Verdant Digital Concierge slide-out panel
-- [x] Glassmorphism Back to Top button
-- [x] URL-driven search filtering
+- [x] Alabaster & Slate colour system
+- [x] Bespoke kitchen hero image
+- [x] Desktop split hero layout
+- [x] Accreditation badges
+- [x] Header nav capsules + utilities (currency, language, account, shortlist)
+- [x] Dark glass search hub with Instant Valuation tab
+- [x] Property status tags, rent rates, compare checkbox
+- [x] ShortlistContext with header badge
+- [x] Dynamic grid layout switcher
+- [x] AI Concierge drawer
+- [x] Back to Top button
 
 ## Phase 2 — Roadmap
 
-### Property Detail Pages
-- `/properties/[id]` with full descriptions and image galleries
-
-### Search Enhancements
-- Dedicated `/search` results page
-- Rent-specific dataset and valuation flow
-
-### Concierge Integration
-- LLM API for property recommendations
-- Context from `properties.json`
-
-### Content Management
-- Headless CMS for listings
-
-### Contact and Enquiries
-- Enquiry forms with email delivery
-
-### Performance and SEO
-- JSON-LD structured data, Open Graph, sitemap
+- Property detail pages (`/properties/[id]`)
+- Currency conversion API
+- Concierge LLM integration
+- Dedicated shortlist page
+- CMS integration
+- Contact form backend
 
 ## Development Commands
 
@@ -247,12 +242,3 @@ npm run build
 npm run start
 npm run lint
 ```
-
-## Design Principles
-
-1. **Alabaster & Slate** — warm off-white surfaces, never sterile pure white on body
-2. **Native integration** — search hub is dark glass embedded in the hero, not a floating white widget
-3. **Magazine masthead** — centred brand, balanced flanking navigation
-4. **Editorial restraint** — no clutter; photography and typography lead
-5. **Five-star hospitality** — Concierge branding over generic "AI Adviser"
-6. **User control** — dynamic grid layout switcher for browsing preference

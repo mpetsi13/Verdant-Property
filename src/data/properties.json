@@ -8,7 +8,9 @@
     "baths": 5,
     "saft": 4200,
     "imageUrl": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80",
-    "description": "An impeccably restored Victorian detached residence set behind private gates on one of Kensington's most coveted garden squares. Soaring reception rooms with original cornicing flow to a bespoke Bulthaup kitchen, while the principal suite commands sweeping views over manicured grounds. A rare offering of period grandeur with contemporary refinement."
+    "description": "An impeccably restored Victorian detached residence set behind private gates on one of Kensington's most coveted garden squares. Soaring reception rooms with original cornicing flow to a bespoke Bulthaup kitchen, while the principal suite commands sweeping views over manicured grounds. A rare offering of period grandeur with contemporary refinement.",
+    "status": "available",
+    "rentMonthly": 6500
   },
   {
     "id": "vp-002",
@@ -19,7 +21,9 @@
     "baths": 4,
     "saft": 3100,
     "imageUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
-    "description": "A distinguished Grade II listed Georgian townhouse arranged over five elegant floors in the heart of Chelsea. Sympathetically renovated to preserve its architectural integrity, the property features a sweeping staircase, panelled drawing room, and a tranquil walled garden. Moments from the King's Road and the Thames embankment."
+    "description": "A distinguished Grade II listed Georgian townhouse arranged over five elegant floors in the heart of Chelsea. Sympathetically renovated to preserve its architectural integrity, the property features a sweeping staircase, panelled drawing room, and a tranquil walled garden. Moments from the King's Road and the Thames embankment.",
+    "status": "under_offer",
+    "rentMonthly": 4800
   },
   {
     "id": "vp-003",
@@ -30,7 +34,9 @@
     "baths": 4,
     "saft": 3800,
     "imageUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
-    "description": "A landmark penthouse occupying the entire upper floors of a prestigious Mayfair development, with uninterrupted panoramas across the London skyline. Floor-to-ceiling glazing, Calacatta marble throughout, and a private rooftop terrace with integrated landscaping define this trophy residence. Concierge, spa, and underground parking complete the offering."
+    "description": "A landmark penthouse occupying the entire upper floors of a prestigious Mayfair development, with uninterrupted panoramas across the London skyline. Floor-to-ceiling glazing, Calacatta marble throughout, and a private rooftop terrace with integrated landscaping define this trophy residence. Concierge, spa, and underground parking complete the offering.",
+    "status": "available",
+    "rentMonthly": 12000
   },
   {
     "id": "vp-004",
@@ -41,7 +47,9 @@
     "baths": 6,
     "saft": 6500,
     "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
-    "description": "A magnificent Cotswold stone manor house dating from the early 18th century, set within twelve acres of formal gardens and ancient woodland. Retaining exceptional period features including a barrel-vaulted hall and inglenook fireplaces, the estate offers equestrian facilities and a separate coach house. Quintessential English country living at its finest."
+    "description": "A magnificent Cotswold stone manor house dating from the early 18th century, set within twelve acres of formal gardens and ancient woodland. Retaining exceptional period features including a barrel-vaulted hall and inglenook fireplaces, the estate offers equestrian facilities and a separate coach house. Quintessential English country living at its finest.",
+    "status": "available",
+    "rentMonthly": 4200
   },
   {
     "id": "vp-005",
@@ -52,7 +60,9 @@
     "baths": 3,
     "saft": 2800,
     "imageUrl": "https://images.unsplash.com/photo-1605276374101-dee2a0ed3cd6?w=1200&q=80",
-    "description": "An architect-designed riverside villa positioned on the banks of the Thames, blending contemporary lines with natural materials. Expansive glazing captures south-facing water views, while open-plan living extends to a decked terrace and private mooring. Richmond Park and the town's celebrated dining scene are within easy reach."
+    "description": "An architect-designed riverside villa positioned on the banks of the Thames, blending contemporary lines with natural materials. Expansive glazing captures south-facing water views, while open-plan living extends to a decked terrace and private mooring. Richmond Park and the town's celebrated dining scene are within easy reach.",
+    "status": "under_offer",
+    "rentMonthly": 3200
   },
   {
     "id": "vp-006",
@@ -63,6 +73,8 @@
     "baths": 5,
     "saft": 4600,
     "imageUrl": "https://images.unsplash.com/photo-1600047509807-ba8f64d4e676?w=1200&q=80",
-    "description": "A substantial Edwardian family home on one of Hampstead's premier tree-lined avenues, offering generous proportions and exceptional natural light. The ground floor presents a series of elegant reception rooms opening to a landscaped rear garden, while the lower ground provides a cinema room and wine cellar. Within walking distance of the Heath and village amenities."
+    "description": "A substantial Edwardian family home on one of Hampstead's premier tree-lined avenues, offering generous proportions and exceptional natural light. The ground floor presents a series of elegant reception rooms opening to a landscaped rear garden, while the lower ground provides a cinema room and wine cellar. Within walking distance of the Heath and village amenities.",
+    "status": "available",
+    "rentMonthly": 5500
   }
 ]
