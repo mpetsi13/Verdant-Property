@@ -58,7 +58,13 @@ export default function Header() {
         <div className="mx-auto max-w-7xl px-6 py-5 lg:px-8">
           {/* Desktop masthead */}
           <div className="hidden items-center lg:grid lg:grid-cols-[1fr_auto_1fr]">
-            <nav className="flex items-center gap-8 justify-self-start">
+            <nav
+              className={`flex items-center gap-6 justify-self-start px-4 py-2 rounded-none transition-all duration-300 ${
+                scrolled
+                  ? "bg-slate-900/5 border border-slate-900/5"
+                  : "bg-white/10 backdrop-blur-md border border-white/5"
+              }`}
+            >
               {leftLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -79,7 +85,13 @@ export default function Header() {
               Verdant Property
             </Link>
 
-            <div className="flex items-center gap-8 justify-self-end">
+            <div
+              className={`flex items-center gap-6 justify-self-end px-4 py-2 rounded-none transition-all duration-300 ${
+                scrolled
+                  ? "bg-slate-900/5 border border-slate-900/5"
+                  : "bg-white/10 backdrop-blur-md border border-white/5"
+              }`}
+            >
               {rightLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -92,11 +104,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
-                className={`text-xs uppercase tracking-[0.2em] transition-colors ${
-                  scrolled
-                    ? "text-slate-900 hover:text-slate-600"
-                    : "text-white hover:text-white/80"
-                }`}
+                className={linkClass(scrolled)}
               >
                 AI Concierge
               </button>

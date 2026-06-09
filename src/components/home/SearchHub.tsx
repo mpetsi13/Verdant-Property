@@ -32,7 +32,7 @@ const MAX_PRICE_OPTIONS = [
 ];
 
 const fieldClass =
-  "w-full bg-transparent px-4 py-4 text-sm text-white/90 placeholder:text-white/50 focus:outline-none";
+  "w-full bg-transparent px-4 py-4 text-sm text-white placeholder-white/80 placeholder:text-white/80 focus:outline-none";
 
 export default function SearchHub() {
   const router = useRouter();
@@ -79,7 +79,7 @@ export default function SearchHub() {
             type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="Enter location, town or postcode..."
+            placeholder="Location, town, postcode..."
             className={`${fieldClass} md:flex-1 md:border-r md:border-white/20`}
             aria-label="Location"
           />
