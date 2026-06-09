@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import ValuationModal from "@/components/valuation/ValuationModal";
 
 type SearchTab = "buy" | "rent" | "valuation";
 
@@ -31,22 +32,33 @@ const MAX_PRICE_OPTIONS = [
   { value: "20000000", label: "£20,000,000+" },
 ];
 
-const fieldClass =
-  "w-full bg-transparent px-4 py-4 text-sm text-white placeholder:text-white/80 focus:outline-none";
+const inputClass =
+  "w-full bg-transparent px-4 py-3.5 text-sm text-white placeholder:text-white/80 focus:outline-none";
 
-interface SearchHubProps {
-  compact?: boolean;
-}
+const selectClass =
+  "search-select w-full bg-transparent px-4 py-3.5 text-sm text-white focus:outline-none md:pr-10";
 
-export default function SearchHub({ compact = false }: SearchHubProps) {
+export default function SearchHub() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<SearchTab>("buy");
   const [location, setLocation] = useState("");
   const [minBeds, setMinBeds] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [valuationOpen, setValuationOpen] = useState(false);
+
+  const isValuation = activeTab === "valuation";
+
+  function openValuationModal() {
+    setValuationOpen(true);
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isValuation) {
+      openValuationModal();
+      return;
+    }
 
     const params = new URLSearchParams();
     params.set("mode", activeTab);
@@ -59,70 +71,99 @@ export default function SearchHub({ compact = false }: SearchHubProps) {
   }
 
   return (
-    <div
-      className={`w-full border border-white/10 bg-slate-950/40 p-6 backdrop-blur-xl md:p-8 ${
-        compact ? "max-w-md" : "max-w-4xl"
-      }`}
-    >
-      <div className="grid w-full grid-cols-3 border-b border-white/10">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`border-r border-white/10 px-1 py-4 text-center text-[10px] uppercase tracking-widest transition-colors last:border-r-0 sm:text-xs ${
-              activeTab === tab.id
-                ? "bg-white/10 font-medium text-white"
-                : "text-white/50 hover:bg-white/5 hover:text-white/80"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+    <>
+      <div className="w-full min-w-0 border border-white/10 bg-slate-950/40 p-5 backdrop-blur-xl sm:p-6 lg:w-[32rem] lg:max-w-xl">
+        <div className="grid w-full grid-cols-3 border-b border-white/10">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`whitespace-nowrap border-r border-white/10 px-2 py-3.5 text-center text-[10px] uppercase tracking-widest transition-colors last:border-r-0 sm:text-xs ${
+                activeTab === tab.id
+                  ? "bg-white/10 font-medium text-white"
+                  : "text-white/50 hover:bg-white/5 hover:text-white/80"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <div className="border-b border-white/20">
+            <input
+              type="text"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              onFocus={() => {
+                if (isValuation) openValuationModal();
+              }}
+              placeholder={
+                isValuation
+                  ? "Enter postcode or street address..."
+                  : "Enter postcode or location..."
+              }
+              className={`${inputClass} py-4 text-base`}
+              aria-label="Postcode or location"
+            />
+          </div>
+
+          {!isValuation && (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-stretch">
+              <div className="border-b border-white/20 sm:border-b-0 sm:border-r sm:border-white/20">
+                <select
+                  value={minBeds}
+                  onChange={(e) => setMinBeds(e.target.value)}
+                  className={selectClass}
+                  aria-label="Minimum bedrooms"
+                >
+                  {MIN_BEDS_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="border-b border-white/20 sm:border-b-0 sm:border-r sm:border-white/20">
+                <select
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  className={selectClass}
+                  aria-label="Maximum price"
+                >
+                  {MAX_PRICE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button
+                type="submit"
+                className="w-full shrink-0 bg-white/90 px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white sm:w-auto sm:min-w-[7rem]"
+              >
+                Search
+              </button>
+            </div>
+          )}
+
+          {isValuation && (
+            <button
+              type="submit"
+              className="w-full bg-white/90 px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white"
+            >
+              Start Valuation
+            </button>
+          )}
+        </form>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-stretch md:gap-0">
-          <input
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Enter location, town or postcode..."
-            className={`${fieldClass} md:flex-1 md:border-r md:border-white/20`}
-            aria-label="Location"
-          />
-          <select
-            value={minBeds}
-            onChange={(e) => setMinBeds(e.target.value)}
-            className={`search-select ${fieldClass} md:w-36 md:shrink-0 md:border-r md:border-white/20 md:pr-10`}
-            aria-label="Minimum bedrooms"
-          >
-            {MIN_BEDS_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <select
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-            className={`search-select ${fieldClass} md:w-44 md:shrink-0 md:border-r md:border-white/20 md:pr-10`}
-            aria-label="Maximum price"
-          >
-            {MAX_PRICE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="w-full bg-white/90 px-8 py-4 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white md:w-auto md:shrink-0"
-          >
-            Search
-          </button>
-        </div>
-      </form>
-    </div>
+      <ValuationModal
+        isOpen={valuationOpen}
+        onClose={() => setValuationOpen(false)}
+        initialAddress={location}
+      />
+    </>
   );
 }

@@ -40,6 +40,8 @@ Verdant Property/
 │   │   │   └── Footer.tsx
 │   │   ├── property/
 │   │   │   └── PropertyCard.tsx   # Status, rent, compare
+│   │   ├── valuation/
+│   │   │   └── ValuationModal.tsx # Multi-step instant valuation funnel
 │   │   └── ui/
 │   │       └── BackToTop.tsx
 │   ├── context/
@@ -101,50 +103,73 @@ Below subtext: **ARLA Propertymark** · **NAEA** · **The Property Ombudsman**
 
 Style: `text-[10px] uppercase tracking-widest text-white/50` with `border border-white/10`
 
-## Header Utilities
+## Header — Rigid Three-Column Grid
 
-### Nav Legibility Capsules
+Desktop: `grid grid-cols-3 items-center w-full justify-between`
 
-When not scrolled, left and right link groups wrapped in:
+| Column | Alignment | Contents |
+|--------|-----------|----------|
+| 1 | `justify-self-start` | Buy, Rent, GBP £, EN |
+| 2 | `justify-self-center` | VERDANT PROPERTY masthead only |
+| 3 | `justify-self-end` | About, AI Concierge, My Account |
 
+Nav blur capsules on columns 1 and 3 when not scrolled. Mobile: hamburger, centred brand, shortlist heart.
+
+## Search Hub — Reconstructed Layout
+
+Wider panel: `lg:w-[32rem] lg:max-w-xl`
+
+1. **Tabs** — equal `grid-cols-3`, `whitespace-nowrap`: BUY | RENT | INSTANT VALUATION
+2. **Location** — full-width row below tabs, placeholder: "Enter postcode or location..." (valuation tab: "Enter postcode or street address...")
+3. **Filters** — Min beds | Max price | Search button in `sm:grid-cols-[1fr_1fr_auto]`, all contained inside the glass panel (hidden on Instant Valuation tab)
+4. **Instant Valuation CTA** — full-width "Start Valuation" button when valuation tab is active
+
+## Instant Valuation Funnel — Multi-Step Modal
+
+**Component:** `src/components/valuation/ValuationModal.tsx`  
+**Trigger:** When the **Instant Valuation** tab is active and the user focuses the location field or submits the search console (`SearchHub` opens modal instead of routing).
+
+### Modal Shell
+
+| Property | Class / behaviour |
+|----------|-------------------|
+| Overlay | `fixed inset-0 bg-black/50 backdrop-blur-sm` with fade transition |
+| Card | `rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl` |
+| Animation | Scale `95 → 100` + opacity on open; body scroll locked |
+| Progress | Ultra-thin track at absolute top (`h-px bg-white/20`); fill width = step ÷ 3 |
+
+### Step 1 — Location Capture
+
+- Serif headline: *"Where is your property located?"*
+- Borderless input with high-contrast placeholder: "Enter postcode or street address..."
+- Continue advances to Step 2 when address is non-empty
+- Prefills from SearchHub location field if already entered (skips to Step 2 when address present)
+
+### Step 2 — Property Type Grid
+
+- 2×2 grid: **House**, **Apartment**, **Maisonette**, **Penthouse**
+- Labels: `text-[11px] uppercase tracking-widest`
+- Cards: minimal borders (`border-white/30`), hover/selected `border-slate-900`, subtle `scale-[1.02]` on hover
+- Selecting a type advances to Step 3
+
+### Step 3 — Size & Finish
+
+- Bedroom capsules: **1**, **2**, **3**, **4**, **5+**
+- Style: `rounded-full border border-slate-200 px-4 py-2 text-xs text-slate-800 hover:border-slate-900`
+- Selected state: solid `bg-slate-900 text-white`
+- Inner panel: `bg-[#fdfdfc]/95 rounded-xl` for high-contrast controls
+- Primary action: **Generate Valuation Dossier** — `bg-slate-900` full-width charcoal button
+- Success state: confirmation copy + Close (placeholder until backend wired)
+
+### State Model
+
+```typescript
+step: 1 | 2 | 3
+address: string
+propertyType: "house" | "apartment" | "maisonette" | "penthouse" | null
+bedrooms: "1" | "2" | "3" | "4" | "5+" | null
+submitted: boolean
 ```
-bg-white/10 backdrop-blur-md border border-white/5 px-4 py-2
-```
-
-Centred masthead remains outside capsules.
-
-### Left Utilities
-
-| Control | Options |
-|---------|---------|
-| Buy / Rent | Nav links |
-| Currency | GBP £, EUR €, USD $ (UI state) |
-| Language | EN, FR, DE (UI state) |
-
-### Right Utilities
-
-| Control | Action |
-|---------|--------|
-| About | Anchor link |
-| AI Concierge | Opens ConciergeDrawer |
-| My Account | User icon → `#contact` |
-| Shortlist | Heart icon + dynamic badge count |
-
-## Search Hub
-
-### Container
-
-`bg-slate-950/40 backdrop-blur-xl border border-white/10`
-
-### Tabs (full-width grid)
-
-`grid grid-cols-3 w-full` — **BUY** · **RENT** · **INSTANT VALUATION**
-
-### Inputs
-
-- `text-white placeholder:text-white/80`
-- Desktop: `border-r border-white/20` dividers
-- Custom white select arrows via `.search-select`
 
 ## Property Data Schema
 
@@ -219,6 +244,7 @@ Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, und
 - [x] Accreditation badges
 - [x] Header nav capsules + utilities (currency, language, account, shortlist)
 - [x] Dark glass search hub with Instant Valuation tab
+- [x] Multi-step Instant Valuation funnel modal (location → type → bedrooms)
 - [x] Property status tags, rent rates, compare checkbox
 - [x] ShortlistContext with header badge
 - [x] Dynamic grid layout switcher
@@ -227,6 +253,7 @@ Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, und
 
 ## Phase 2 — Roadmap
 
+- Valuation dossier backend / email integration
 - Property detail pages (`/properties/[id]`)
 - Currency conversion API
 - Concierge LLM integration

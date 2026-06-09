@@ -10,8 +10,6 @@ const leftLinks = [
   { href: "/?mode=rent#properties", label: "Rent" },
 ];
 
-const rightLinks = [{ href: "#about", label: "About" }];
-
 const CURRENCIES = [
   { value: "GBP", label: "GBP £" },
   { value: "EUR", label: "EUR €" },
@@ -42,7 +40,7 @@ function NavCapsule({
 }
 
 const linkClass = (scrolled: boolean, mobile = false) =>
-  `text-xs uppercase tracking-[0.2em] transition-colors ${
+  `whitespace-nowrap text-xs uppercase tracking-[0.2em] transition-colors ${
     scrolled || mobile
       ? "text-slate-600 hover:text-slate-900"
       : "text-white/90 hover:text-white"
@@ -96,50 +94,50 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 py-5 lg:px-8">
-          <div className="hidden items-center lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <div className="hidden w-full grid-cols-3 items-center justify-between lg:grid">
             <div className="justify-self-start">
-            <NavCapsule scrolled={scrolled}>
-              <nav className="flex items-center gap-4 xl:gap-6">
-                {leftLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={linkClass(scrolled)}
+              <NavCapsule scrolled={scrolled}>
+                <nav className="flex items-center gap-3 xl:gap-5">
+                  {leftLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={linkClass(scrolled)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  <select
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value)}
+                    className={utilitySelectClass(scrolled)}
+                    aria-label="Currency"
                   >
-                    {link.label}
-                  </Link>
-                ))}
-                <select
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                  className={utilitySelectClass(scrolled)}
-                  aria-label="Currency"
-                >
-                  {CURRENCIES.map((c) => (
-                    <option key={c.value} value={c.value}>
-                      {c.label} ▼
-                    </option>
-                  ))}
-                </select>
-                <select
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                  className={utilitySelectClass(scrolled)}
-                  aria-label="Language"
-                >
-                  {LANGUAGES.map((l) => (
-                    <option key={l.value} value={l.value}>
-                      {l.label} ▼
-                    </option>
-                  ))}
-                </select>
-              </nav>
-            </NavCapsule>
+                    {CURRENCIES.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    className={utilitySelectClass(scrolled)}
+                    aria-label="Language"
+                  >
+                    {LANGUAGES.map((l) => (
+                      <option key={l.value} value={l.value}>
+                        {l.label}
+                      </option>
+                    ))}
+                  </select>
+                </nav>
+              </NavCapsule>
             </div>
 
             <Link
               href="/"
-              className={`justify-self-center font-serif text-lg uppercase tracking-[0.25em] transition-colors xl:text-xl ${
+              className={`justify-self-center whitespace-nowrap font-serif text-lg uppercase tracking-[0.25em] transition-colors xl:text-xl ${
                 scrolled ? "text-slate-900" : "text-white"
               }`}
             >
@@ -147,81 +145,50 @@ export default function Header() {
             </Link>
 
             <div className="justify-self-end">
-            <NavCapsule scrolled={scrolled}>
-              <div className="flex items-center gap-4 xl:gap-6">
-                {rightLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={linkClass(scrolled)}
-                  >
-                    {link.label}
+              <NavCapsule scrolled={scrolled}>
+                <div className="flex items-center gap-3 xl:gap-5">
+                  <Link href="#about" className={linkClass(scrolled)}>
+                    About
                   </Link>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setConciergeOpen(true)}
-                  className={`text-xs uppercase tracking-[0.2em] transition-colors ${
-                    scrolled
-                      ? "text-slate-900 hover:text-slate-600"
-                      : "text-white hover:text-white/80"
-                  }`}
-                >
-                  AI Concierge
-                </button>
-                <Link
-                  href="#contact"
-                  className={`flex items-center gap-1.5 transition-colors ${
-                    scrolled
-                      ? "text-slate-600 hover:text-slate-900"
-                      : "text-white/90 hover:text-white"
-                  }`}
-                  aria-label="My Account"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
+                  <button
+                    type="button"
+                    onClick={() => setConciergeOpen(true)}
+                    className={`whitespace-nowrap text-xs uppercase tracking-[0.2em] transition-colors ${
+                      scrolled
+                        ? "text-slate-900 hover:text-slate-600"
+                        : "text-white hover:text-white/80"
+                    }`}
                   >
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <span className="hidden text-xs uppercase tracking-wider xl:inline">
-                    My Account
-                  </span>
-                </Link>
-                <Link
-                  href="#properties"
-                  className={`relative transition-colors ${
-                    scrolled
-                      ? "text-slate-600 hover:text-slate-900"
-                      : "text-white/90 hover:text-white"
-                  }`}
-                  aria-label={`Shortlist (${count} items)`}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
+                    AI Concierge
+                  </button>
+                  <Link
+                    href="#contact"
+                    className={`flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                      scrolled
+                        ? "text-slate-600 hover:text-slate-900"
+                        : "text-white/90 hover:text-white"
+                    }`}
+                    aria-label="My Account"
                   >
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                  </svg>
-                  <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center bg-slate-900 px-1 text-[9px] font-medium text-white">
-                    {count}
-                  </span>
-                </Link>
-              </div>
-            </NavCapsule>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span className="text-xs uppercase tracking-wider">
+                      My Account
+                    </span>
+                  </Link>
+                </div>
+              </NavCapsule>
             </div>
           </div>
 
@@ -265,7 +232,29 @@ export default function Header() {
               Verdant Property
             </Link>
 
-            <div aria-hidden="true" />
+            <Link
+              href="#properties"
+              className={`relative flex h-10 w-10 items-center justify-center transition-colors ${
+                scrolled || menuOpen ? "text-slate-900" : "text-white"
+              }`}
+              aria-label={`Shortlist (${count} items)`}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span className="absolute right-0 top-1 flex h-4 min-w-4 items-center justify-center bg-slate-900 px-1 text-[9px] font-medium text-white">
+                {count}
+              </span>
+            </Link>
           </div>
         </div>
 
@@ -275,7 +264,7 @@ export default function Header() {
           }`}
         >
           <nav className="flex flex-col gap-1 px-6 py-4">
-            {[...leftLinks, ...rightLinks].map((link) => (
+            {leftLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -285,6 +274,13 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="#about"
+              onClick={() => setMenuOpen(false)}
+              className="py-3 text-xs uppercase tracking-[0.2em] text-slate-600 transition-colors hover:text-slate-900"
+            >
+              About
+            </Link>
             <div className="flex gap-4 py-3">
               <select
                 value={currency}

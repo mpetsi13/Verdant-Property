@@ -28,8 +28,8 @@ export default function Hero() {
             <AccreditationBadges />
           </div>
         </div>
-        <div className="w-full lg:max-w-md lg:shrink-0 lg:self-center">
-          <SearchHub compact />
+        <div className="w-full lg:shrink-0 lg:self-center">
+          <SearchHub />
         </div>
       </div>
     </section>
