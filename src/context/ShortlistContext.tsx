@@ -13,12 +13,15 @@ interface ShortlistContextValue {
   count: number;
   isShortlisted: (id: string) => boolean;
   toggleShortlist: (id: string) => void;
+  recentlyViewed: string[];
+  addToRecentlyViewed: (id: string) => void;
 }
 
 const ShortlistContext = createContext<ShortlistContextValue | null>(null);
 
 export function ShortlistProvider({ children }: { children: React.ReactNode }) {
   const [shortlist, setShortlist] = useState<Set<string>>(new Set());
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
 
   const toggleShortlist = useCallback((id: string) => {
     setShortlist((prev) => {
@@ -37,14 +40,23 @@ export function ShortlistProvider({ children }: { children: React.ReactNode }) {
     [shortlist]
   );
 
+  const addToRecentlyViewed = useCallback((id: string) => {
+    setRecentlyViewed((prev) => {
+      const filtered = prev.filter((itemId) => itemId !== id);
+      return [id, ...filtered].slice(0, 10);
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       shortlist,
       count: shortlist.size,
       isShortlisted,
       toggleShortlist,
+      recentlyViewed,
+      addToRecentlyViewed,
     }),
-    [shortlist, isShortlisted, toggleShortlist]
+    [shortlist, isShortlisted, toggleShortlist, recentlyViewed, addToRecentlyViewed]
   );
 
   return (

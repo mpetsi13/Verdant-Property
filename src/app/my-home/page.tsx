@@ -1,0 +1,124 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { useShortlist } from "@/context/ShortlistContext";
+import { properties } from "@/lib/properties";
+import DirectoryFeedCard from "@/components/directory/DirectoryFeedCard";
+import { formatPrice } from "@/lib/format";
+
+export default function MyHomePortal() {
+  const { shortlist, recentlyViewed } = useShortlist();
+
+  // Look up full details for shortlisted properties
+  const savedListings = properties.filter((prop) => shortlist.has(prop.id));
+
+  // Look up full details for recently viewed properties, maintaining historical order
+  const viewedListings = recentlyViewed
+    .map((id) => properties.find((prop) => prop.id === id))
+    .filter((prop): prop is typeof properties[number] => !!prop);
+
+  return (
+    <div className="min-h-screen bg-[#faf9f6] pt-28 pb-24 px-6 lg:px-16">
+      <div className="mx-auto max-w-7xl">
+        {/* Personal Dashboard Header */}
+        <div className="border-b border-black/5 pb-10">
+          <p className="tracking-[0.2em] text-[10px] uppercase text-slate-400 font-semibold">
+            Verdant Client Portal
+          </p>
+          <h1 className="font-serif text-3xl lg:text-4xl text-[#0f1115] font-light mt-2">
+            My Portfolio
+          </h1>
+          <p className="text-xs text-slate-500 font-light mt-3 max-w-xl leading-relaxed">
+            Welcome to your private curation space. Here you can review saved residences and backtrack through your search history of high-net-worth real estate.
+          </p>
+        </div>
+
+        {/* Section 1: Saved Portfolio Grid */}
+        <div className="mt-16">
+          <h2 className="font-serif text-2xl text-[#0f1115] font-light">
+            Saved Residences
+          </h2>
+          <p className="tracking-[0.15em] text-[10px] uppercase text-slate-400 font-medium mt-1 mb-8">
+            Your shortlisted properties ({savedListings.length})
+          </p>
+
+          {savedListings.length === 0 ? (
+            <div className="text-center py-20 bg-white/30 border border-black/5 rounded-xl px-6">
+              <h3 className="font-serif text-xl text-slate-900 font-light">
+                Your portfolio is empty
+              </h3>
+              <p className="text-xs text-slate-500 mt-2 max-w-sm mx-auto">
+                Explore our curated collection of luxury homes to start building your shortlist.
+              </p>
+              <Link
+                href="/properties"
+                className="inline-block mt-6 border border-[#0f1115] bg-[#0f1115] text-white px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-all hover:bg-transparent hover:text-[#0f1115] cursor-pointer"
+              >
+                Explore Properties
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+              {savedListings.map((property) => (
+                <DirectoryFeedCard
+                  key={property.id}
+                  property={property}
+                  density={2}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Section 2: Recently Viewed Carousel */}
+        <div className="mt-20 border-t border-black/5 pt-16">
+          <h2 className="font-serif text-2xl text-[#0f1115] font-light">
+            Recently Viewed
+          </h2>
+          <p className="tracking-[0.15em] text-[10px] uppercase text-slate-400 font-medium mt-1 mb-8">
+            Backtrack through previously evaluated properties
+          </p>
+
+          {viewedListings.length === 0 ? (
+            <p className="text-sm text-slate-400 font-light italic">
+              No browsing history yet. Hover over listings in the directory to track your history.
+            </p>
+          ) : (
+            <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+              {viewedListings.map((prop) => (
+                <div
+                  key={prop.id}
+                  className="min-w-[280px] w-[280px] snap-start group cursor-pointer"
+                >
+                  <Link href={`/properties?id=${prop.id}`}>
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={prop.imageUrl}
+                        alt={prop.title}
+                        fill
+                        sizes="280px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="mt-3">
+                      <p className="tracking-[0.1em] text-[9px] uppercase text-slate-400 font-medium">
+                        {prop.location}
+                      </p>
+                      <h4 className="font-serif text-base text-[#0f1115] mt-1 font-light leading-tight group-hover:text-slate-700 transition-colors">
+                        {prop.title}
+                      </h4>
+                      <p className="font-serif text-sm text-[#0f1115] font-medium mt-1">
+                        {formatPrice(prop.price)}
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

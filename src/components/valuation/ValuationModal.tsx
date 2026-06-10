@@ -17,6 +17,9 @@ const PROPERTY_TYPES: { id: PropertyType; label: string }[] = [
 
 const BEDROOM_OPTIONS: BedroomCount[] = ["1", "2", "3", "4", "5+"];
 
+const microLabel =
+  "tracking-widest text-[10px] uppercase text-slate-400";
+
 interface ValuationModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -36,11 +39,13 @@ export default function ValuationModal({
 
   useEffect(() => {
     if (isOpen) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setAddress(initialAddress);
       setStep(initialAddress.trim() ? 2 : 1);
       setPropertyType(null);
       setBedrooms(null);
       setSubmitted(false);
+      /* eslint-enable react-hooks/set-state-in-effect */
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -131,7 +136,7 @@ export default function ValuationModal({
               <h2 className="font-serif text-2xl text-white">
                 Valuation Dossier Requested
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/80">
+              <p className={`mt-4 leading-relaxed ${microLabel}`}>
                 Our advisory team will prepare a bespoke valuation for your{" "}
                 {propertyType} at {address}. We will be in touch shortly.
               </p>
@@ -148,7 +153,7 @@ export default function ValuationModal({
               <h2 className="font-serif text-2xl text-white">
                 Where is your property located?
               </h2>
-              <p className="mt-2 text-sm text-white/60">
+              <p className={`mt-2 ${microLabel}`}>
                 Step 1 of 3 — Location
               </p>
               <form onSubmit={handleStep1Submit} className="mt-8">
@@ -174,32 +179,30 @@ export default function ValuationModal({
               <h2 className="font-serif text-2xl text-white">
                 What type of property?
               </h2>
-              <p className="mt-2 text-sm text-white/60">
+              <p className={`mt-2 ${microLabel}`}>
                 Step 2 of 3 — Property type
               </p>
-              <p className="mt-1 text-xs text-white/50">{address}</p>
+              <p className={`mt-1 ${microLabel}`}>{address}</p>
               <div className="mt-8 grid grid-cols-2 gap-3">
                 {PROPERTY_TYPES.map((type) => (
                   <button
                     key={type.id}
                     type="button"
                     onClick={() => handlePropertyTypeSelect(type.id)}
-                    className={`border px-4 py-8 text-center transition-all duration-200 hover:scale-[1.02] ${
+                    className={`mx-auto flex min-h-[5.5rem] w-full items-center justify-center border px-4 py-8 text-center transition-all duration-300 hover:scale-[1.02] ${
                       propertyType === type.id
-                        ? "border-slate-900 bg-white/20"
-                        : "border-white/30 bg-transparent hover:border-slate-900"
+                        ? "border-slate-700 bg-white/20"
+                        : "border-white/10 bg-transparent hover:border-slate-700"
                     }`}
                   >
-                    <span className="text-[11px] uppercase tracking-widest text-white/90">
-                      {type.label}
-                    </span>
+                    <span className={microLabel}>{type.label}</span>
                   </button>
                 ))}
               </div>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="mt-6 text-xs uppercase tracking-widest text-white/50 transition-colors hover:text-white"
+                className={`mt-6 ${microLabel} transition-colors hover:text-white`}
               >
                 Back
               </button>
@@ -207,31 +210,39 @@ export default function ValuationModal({
           ) : (
             <div className="transition-opacity duration-300">
               <div className="rounded-xl bg-[#fdfdfc]/95 p-6">
-                <h2 className="font-serif text-xl text-slate-900">
-                  Property details
+                <h2 className="font-serif text-2xl text-slate-900">
+                  How many bedrooms?
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className={`mt-1 ${microLabel}`}>
                   Step 3 of 3 — Bedrooms
                 </p>
-                <p className="mt-2 text-xs capitalize text-slate-600">
+                <p className={`mt-2 capitalize ${microLabel}`}>
                   {propertyType} · {address}
                 </p>
-                <p className="mt-6 text-[11px] uppercase tracking-widest text-slate-500">
+                <p className={`mt-6 ${microLabel}`}>
                   Number of bedrooms
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
                   {BEDROOM_OPTIONS.map((count) => (
                     <button
                       key={count}
                       type="button"
                       onClick={() => setBedrooms(count)}
-                      className={`rounded-full border px-4 py-2 text-xs transition-colors ${
+                      className={`mx-auto flex min-w-[2.75rem] items-center justify-center rounded-full border px-4 py-2 text-center transition-colors duration-300 ${
                         bedrooms === count
                           ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 text-slate-800 hover:border-slate-900"
+                          : "border-slate-100 text-slate-800 hover:border-slate-700"
                       }`}
                     >
-                      {count}
+                      <span
+                        className={
+                          bedrooms === count
+                            ? "tracking-widest text-[10px] uppercase text-white"
+                            : microLabel
+                        }
+                      >
+                        {count}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -246,7 +257,7 @@ export default function ValuationModal({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="mt-4 w-full text-xs uppercase tracking-widest text-slate-500 transition-colors hover:text-slate-900"
+                  className={`mt-4 w-full ${microLabel} transition-colors hover:text-slate-900`}
                 >
                   Back
                 </button>

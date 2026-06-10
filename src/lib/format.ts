@@ -20,3 +20,21 @@ export function formatRentRates(rentMonthly: number): string {
 export function formatStatus(status: PropertyStatus): string {
   return status === "available" ? "Available" : "Under Offer";
 }
+
+export function formatStatusUppercase(status: PropertyStatus): string {
+  return status === "available" ? "AVAILABLE" : "UNDER OFFER";
+}
+
+export function formatPriceCompact(price: number): string {
+  if (price >= 1_000_000) {
+    const millions = price / 1_000_000;
+    const formatted =
+      millions % 1 === 0 ? String(millions) : millions.toFixed(1);
+    return `£${formatted}M`;
+  }
+  if (price >= 1_000) {
+    const thousands = Math.round(price / 1_000);
+    return `£${thousands}K`;
+  }
+  return formatPrice(price);
+}
