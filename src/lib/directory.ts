@@ -5,7 +5,10 @@ export type PriceRangeFilter =
   | "under_3m"
   | "3m_5m"
   | "5m_10m"
-  | "over_10m";
+  | "over_10m"
+  | "under_5k"
+  | "5k_10k"
+  | "over_10k";
 
 export type BedroomFilter = "any" | "4" | "5" | "6" | "7";
 
@@ -58,28 +61,50 @@ function inferPropertyType(property: Property): PropertyTypeFilter {
   return "house";
 }
 
-function matchesPriceRange(price: number, range: PriceRangeFilter): boolean {
-  switch (range) {
-    case "any":
-      return true;
-    case "under_3m":
-      return price < 3_000_000;
-    case "3m_5m":
-      return price >= 3_000_000 && price <= 5_000_000;
-    case "5m_10m":
-      return price > 5_000_000 && price <= 10_000_000;
-    case "over_10m":
-      return price > 10_000_000;
+function matchesPriceRange(price: number, range: PriceRangeFilter, isRent: boolean): boolean {
+  if (range === "any") return true;
+  if (isRent) {
+    switch (range) {
+      case "under_5k":
+        return price < 5000;
+      case "5k_10k":
+        return price >= 5000 && price <= 10000;
+      case "over_10k":
+        return price > 10000;
+      default:
+        return true;
+    }
+  } else {
+    switch (range) {
+      case "under_3m":
+        return price < 3000000;
+      case "3m_5m":
+        return price >= 3000000 && price <= 5000000;
+      case "5m_10m":
+        return price > 5000000 && price <= 10000000;
+      case "over_10m":
+        return price > 10000000;
+      default:
+        return true;
+    }
   }
 }
 
-function sortProperties(list: Property[], sort: SortOption): Property[] {
+function sortProperties(list: Property[], sort: SortOption, isRent: boolean): Property[] {
   const sorted = [...list];
   switch (sort) {
     case "price_desc":
-      return sorted.sort((a, b) => b.price - a.price);
+      return sorted.sort((a, b) => {
+        const priceA = isRent ? a.rentMonthly : a.price;
+        const priceB = isRent ? b.rentMonthly : b.price;
+        return priceB - priceA;
+      });
     case "price_asc":
-      return sorted.sort((a, b) => a.price - b.price);
+      return sorted.sort((a, b) => {
+        const priceA = isRent ? a.rentMonthly : a.price;
+        const priceB = isRent ? b.rentMonthly : b.price;
+        return priceA - priceB;
+      });
     case "beds_desc":
       return sorted.sort((a, b) => b.beds - a.beds);
     case "beds_asc":
@@ -89,10 +114,12 @@ function sortProperties(list: Property[], sort: SortOption): Property[] {
 
 export function filterDirectoryProperties(
   properties: Property[],
-  filters: DirectoryFilters
+  filters: DirectoryFilters,
+  isRent: boolean = false
 ): Property[] {
   const filtered = properties.filter((property) => {
-    if (!matchesPriceRange(property.price, filters.priceRange)) {
+    const targetPrice = isRent ? property.rentMonthly : property.price;
+    if (!matchesPriceRange(targetPrice, filters.priceRange, isRent)) {
       return false;
     }
 
@@ -112,7 +139,7 @@ export function filterDirectoryProperties(
     return true;
   });
 
-  return sortProperties(filtered, filters.sort);
+  return sortProperties(filtered, filters.sort, isRent);
 }
 
 export function getMapPosition(propertyId: string): MapPosition {

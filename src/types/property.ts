@@ -12,4 +12,5 @@ export interface Property {
   description: string;
   status: PropertyStatus;
   rentMonthly: number;
+  tenure?: "Freehold" | "Leasehold";
 }

@@ -19,17 +19,17 @@ export default function MyHomePortal() {
     .filter((prop): prop is typeof properties[number] => !!prop);
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] pt-28 pb-24 px-6 lg:px-16">
+    <div className="min-h-screen bg-[#F4F2EE] pt-28 pb-24 px-6 lg:px-16">
       <div className="mx-auto max-w-7xl">
         {/* Personal Dashboard Header */}
-        <div className="border-b border-black/5 pb-10">
-          <p className="tracking-[0.2em] text-[10px] uppercase text-slate-400 font-semibold">
+        <div className="border-b border-[#0f1115]/10 pb-10">
+          <p className="tracking-[0.2em] text-[10px] uppercase text-[#0f1115]/40 font-semibold">
             Verdant Client Portal
           </p>
           <h1 className="font-serif text-3xl lg:text-4xl text-[#0f1115] font-light mt-2">
             My Portfolio
           </h1>
-          <p className="text-xs text-slate-500 font-light mt-3 max-w-xl leading-relaxed">
+          <p className="text-xs text-[#0f1115]/60 font-light mt-3 max-w-xl leading-relaxed">
             Welcome to your private curation space. Here you can review saved residences and backtrack through your search history of high-net-worth real estate.
           </p>
         </div>
@@ -39,21 +39,21 @@ export default function MyHomePortal() {
           <h2 className="font-serif text-2xl text-[#0f1115] font-light">
             Saved Residences
           </h2>
-          <p className="tracking-[0.15em] text-[10px] uppercase text-slate-400 font-medium mt-1 mb-8">
+          <p className="tracking-[0.15em] text-[10px] uppercase text-[#0f1115]/40 font-semibold mt-1 mb-8">
             Your shortlisted properties ({savedListings.length})
           </p>
 
           {savedListings.length === 0 ? (
-            <div className="text-center py-20 bg-white/30 border border-black/5 rounded-xl px-6">
-              <h3 className="font-serif text-xl text-slate-900 font-light">
+            <div className="text-center py-20 bg-[#EAE7E2]/40 border border-[#0f1115]/10 rounded-xl px-6">
+              <h3 className="font-serif text-xl text-[#0f1115] font-light">
                 Your portfolio is empty
               </h3>
-              <p className="text-xs text-slate-500 mt-2 max-w-sm mx-auto">
+              <p className="text-xs text-[#0f1115]/60 mt-2 max-w-sm mx-auto">
                 Explore our curated collection of luxury homes to start building your shortlist.
               </p>
               <Link
                 href="/properties"
-                className="inline-block mt-6 border border-[#0f1115] bg-[#0f1115] text-white px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-all hover:bg-transparent hover:text-[#0f1115] cursor-pointer"
+                className="inline-block mt-6 border border-[#0f1115] bg-[#0f1115] text-[#F4F2EE] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-all hover:bg-[#9C8466] hover:border-[#9C8466] hover:text-[#0f1115] cursor-pointer"
               >
                 Explore Properties
               </Link>
@@ -72,16 +72,16 @@ export default function MyHomePortal() {
         </div>
 
         {/* Section 2: Recently Viewed Carousel */}
-        <div className="mt-20 border-t border-black/5 pt-16">
+        <div className="mt-20 border-t border-[#0f1115]/10 pt-16">
           <h2 className="font-serif text-2xl text-[#0f1115] font-light">
             Recently Viewed
           </h2>
-          <p className="tracking-[0.15em] text-[10px] uppercase text-slate-400 font-medium mt-1 mb-8">
+          <p className="tracking-[0.15em] text-[10px] uppercase text-[#0f1115]/40 font-semibold mt-1 mb-8">
             Backtrack through previously evaluated properties
           </p>
 
           {viewedListings.length === 0 ? (
-            <p className="text-sm text-slate-400 font-light italic">
+            <p className="text-sm text-[#0f1115]/40 font-light italic">
               No browsing history yet. Hover over listings in the directory to track your history.
             </p>
           ) : (
@@ -91,8 +91,8 @@ export default function MyHomePortal() {
                   key={prop.id}
                   className="min-w-[280px] w-[280px] snap-start group cursor-pointer"
                 >
-                  <Link href={`/properties?id=${prop.id}`}>
-                    <div className="relative aspect-[16/10] overflow-hidden">
+                  <Link href={`/properties/${prop.id}`}>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE7E2]">
                       <Image
                         src={prop.imageUrl}
                         alt={prop.title}
@@ -102,10 +102,10 @@ export default function MyHomePortal() {
                       />
                     </div>
                     <div className="mt-3">
-                      <p className="tracking-[0.1em] text-[9px] uppercase text-slate-400 font-medium">
+                      <p className="tracking-[0.1em] text-[9px] uppercase text-[#0f1115]/40 font-semibold">
                         {prop.location}
                       </p>
-                      <h4 className="font-serif text-base text-[#0f1115] mt-1 font-light leading-tight group-hover:text-slate-700 transition-colors">
+                      <h4 className="font-serif text-base text-[#0f1115] mt-1 font-light leading-tight group-hover:text-[#9C8466] transition-colors">
                         {prop.title}
                       </h4>
                       <p className="font-serif text-sm text-[#0f1115] font-medium mt-1">

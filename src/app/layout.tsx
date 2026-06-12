@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { ShortlistProvider } from "@/context/ShortlistContext";
 import "./globals.css";
 
@@ -33,12 +34,14 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} h-full scroll-smooth`}
     >
       <body className="flex min-h-full flex-col">
-        <ShortlistProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <BackToTop />
-        </ShortlistProvider>
+        <LanguageProvider>
+          <ShortlistProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <BackToTop />
+          </ShortlistProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

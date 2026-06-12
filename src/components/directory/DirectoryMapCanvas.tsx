@@ -56,11 +56,10 @@ export default function DirectoryMapCanvas({
             key={property.id}
             type="button"
             onClick={() => onSelectProperty(property.id)}
-            className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[11px] tracking-wider font-light transition-all duration-300 hover:scale-110 hover:border-white/30 cursor-pointer backdrop-blur-md ${
-              isActive
+            className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[11px] tracking-wider font-light transition-all duration-300 hover:scale-110 hover:border-white/30 cursor-pointer backdrop-blur-md ${isActive
                 ? "bg-white text-[#0f1115] border border-white scale-110 font-normal shadow-lg shadow-white/10"
                 : "bg-[#161920]/80 border border-white/10 text-white"
-            }`}
+              }`}
             style={{ top: position.top, left: position.left }}
             aria-label={`${property.title}, ${formatPriceCompact(property.price)}`}
           >

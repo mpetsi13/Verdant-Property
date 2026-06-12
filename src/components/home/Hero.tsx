@@ -1,17 +1,17 @@
-import Image from "next/image";
 import AccreditationBadges from "@/components/home/AccreditationBadges";
 import SearchHub from "@/components/home/SearchHub";
 
 export default function Hero() {
   return (
     <section className="relative min-h-[90vh]">
-      <Image
-        src="/images/hero-kitchen.png"
-        alt="Luxury open-plan kitchen and dining area"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
+      <div
+        className="absolute inset-0 bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/image_36.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+        aria-hidden="true"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/50" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
@@ -30,6 +30,12 @@ export default function Hero() {
         </div>
         <div className="w-full lg:shrink-0 lg:self-center">
           <SearchHub />
+          <p
+            className="mt-5 text-center text-[10px] font-light uppercase tracking-[0.2em]"
+            style={{ color: "#FFFFFF" }}
+          >
+            Verdant Property &mdash; Curated homes across the United Kingdom
+          </p>
         </div>
       </div>
     </section>

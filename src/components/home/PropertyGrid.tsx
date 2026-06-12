@@ -31,15 +31,15 @@ export default function PropertyGrid() {
   return (
     <section
       id="properties"
-      className="bg-[#fdfdfc] px-6 pb-28 pt-32 lg:px-8 lg:pb-36 lg:pt-40"
+      className="bg-transparent px-6 pb-28 pt-32 lg:px-8 lg:pb-36 lg:pt-40"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-8">
-          <p className="text-label">Our Portfolio</p>
-          <h2 className="mt-3 font-serif text-3xl text-slate-900 lg:text-4xl">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#0f1115]/50">Our Portfolio</p>
+          <h2 className="mt-3 font-serif text-3xl text-[#0f1115] lg:text-4xl">
             {isFiltered ? "Search Results" : "Featured Properties"}
           </h2>
-          <p className="mt-3 max-w-md text-slate-600">
+          <p className="mt-3 max-w-md text-[#0f1115]/70 font-light">
             {isFiltered
               ? `${filtered.length} ${filtered.length === 1 ? "property" : "properties"} matching your criteria`
               : "Six exceptional listings from London and the Home Counties"}
@@ -47,7 +47,7 @@ export default function PropertyGrid() {
         </div>
 
         <div className="mb-10 flex items-center justify-end gap-3">
-          <span className="text-xs uppercase tracking-widest text-slate-500">
+          <span className="text-xs uppercase tracking-widest text-[#0f1115]/50 font-medium">
             View Layout:
           </span>
           {([2, 3, 4] as ColumnCount[]).map((count) => (
@@ -55,10 +55,10 @@ export default function PropertyGrid() {
               key={count}
               type="button"
               onClick={() => setColumns(count)}
-              className={`min-w-[2rem] text-sm transition-colors ${
+              className={`min-w-[2rem] text-sm transition-colors cursor-pointer ${
                 columns === count
-                  ? "font-semibold text-slate-900"
-                  : "text-slate-400 hover:text-slate-600"
+                  ? "font-semibold text-[#0f1115]"
+                  : "text-[#0f1115]/40 hover:text-[#0f1115]"
               }`}
               aria-label={`${count} column layout`}
               aria-pressed={columns === count}
@@ -69,7 +69,7 @@ export default function PropertyGrid() {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="text-slate-600">
+          <p className="text-[#0f1115]/70 font-light">
             No properties match your search. Try adjusting your location or filters.
           </p>
         ) : (

@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import ValuationModal from "@/components/valuation/ValuationModal";
+import { useLanguage } from "@/context/LanguageContext";
+import { SEARCH_HUB_COPY } from "@/lib/translations";
 
 type SearchTab = "buy" | "rent" | "valuation";
 
@@ -46,6 +48,8 @@ export default function SearchHub() {
   const [maxPrice, setMaxPrice] = useState("");
   const [valuationOpen, setValuationOpen] = useState(false);
 
+  const { language } = useLanguage();
+  const copy = SEARCH_HUB_COPY[language];
   const isValuation = activeTab === "valuation";
 
   function openValuationModal() {
@@ -102,7 +106,7 @@ export default function SearchHub() {
               placeholder={
                 isValuation
                   ? "Enter postcode or street address..."
-                  : "Enter postcode or location..."
+                  : copy.placeholder
               }
               className={`${inputClass} py-4 text-base`}
               aria-label="Postcode or location"
@@ -143,7 +147,7 @@ export default function SearchHub() {
                 type="submit"
                 className="w-full shrink-0 bg-white/90 px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white sm:w-auto sm:min-w-[7rem]"
               >
-                Search
+                {copy.searchButton}
               </button>
             </div>
           )}

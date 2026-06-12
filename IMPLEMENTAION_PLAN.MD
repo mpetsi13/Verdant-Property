@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Verdant Property** is a luxury real estate platform built with an elite, editorial aesthetic. The design system centres on the **Alabaster & Slate** palette, a split-screen hero featuring a bespoke luxury kitchen photograph, industry-standard header utilities, accreditation badges, and advanced property card metrics with shortlist/compare functionality.
+**Verdant Property** is a luxury real estate platform built with an elite, editorial aesthetic. The design system centres on the **Alabaster & Slate** palette, a split-screen homepage hero featuring a bespoke luxury living-room photograph, dedicated Buy/Rent search heroes, industry-standard header utilities, accreditation badges, and advanced property card metrics with shortlist/compare functionality.
 
 ## Tech Stack
 
@@ -20,13 +20,18 @@
 Verdant Property/
 ├── IMPLEMENTAION_PLAN.MD
 ├── public/
-│   └── images/
-│       └── hero-kitchen.png       # Bespoke luxury kitchen hero asset
+│   ├── images/
+│   │   ├── image_36.png           # Homepage hero — luxury living room
+│   │   └── hero-kitchen.png       # Legacy kitchen asset (retained)
+│   └── search-hero.png            # Buy / Rent search hero background
 ├── src/
 │   ├── app/
 │   │   ├── globals.css
 │   │   ├── layout.tsx             # ShortlistProvider wrapper
-│   │   ├── page.tsx
+│   │   ├── page.tsx               # Homepage (/)
+│   │   ├── buy/page.tsx
+│   │   ├── rent/page.tsx
+│   │   ├── signin/page.tsx        # Sign-in flow (/signin)
 │   │   └── properties/
 │   │       └── page.tsx           # Split-screen property directory
 │   ├── components/
@@ -38,7 +43,7 @@ Verdant Property/
 │   │   │   ├── DirectoryFeedCard.tsx
 │   │   │   └── DirectoryMapCanvas.tsx
 │   │   ├── home/
-│   │   │   ├── Hero.tsx           # Split layout + kitchen BG
+│   │   │   ├── Hero.tsx           # Homepage split layout + living-room BG
 │   │   │   ├── AccreditationBadges.tsx
 │   │   │   ├── SearchHub.tsx
 │   │   │   └── PropertyGrid.tsx
@@ -47,16 +52,20 @@ Verdant Property/
 │   │   │   └── Footer.tsx
 │   │   ├── property/
 │   │   │   └── PropertyCard.tsx   # Status, rent, compare
+│   │   ├── search/
+│   │   │   └── SearchHero.tsx # Buy / Rent floating search card heroes
 │   │   ├── valuation/
 │   │   │   └── ValuationModal.tsx # Multi-step instant valuation funnel
 │   │   └── ui/
 │   │       └── BackToTop.tsx
 │   ├── context/
+│   │   ├── LanguageContext.tsx    # Global language toggle (EN / FR / DE)
 │   │   └── ShortlistContext.tsx
 │   ├── data/
 │   │   └── properties.json
 │   ├── lib/
 │   │   ├── format.ts
+│   │   ├── translations.ts        # Mock i18n strings for search heroes
 │   │   ├── directory.ts           # Directory filters, sort, map positions
 │   │   ├── properties.ts
 │   │   ├── search.ts
@@ -74,12 +83,14 @@ Verdant Property/
 | `slate-600` | Tailwind | Subtext, specs, labels |
 | `slate-500` | Tailwind | Layout switcher label |
 
-## Hero — Kitchen Asset & Split Layout
+## Homepage Hero — Living Room Asset & Split Layout
+
+**Component:** `src/components/home/Hero.tsx` (homepage only — Buy/Rent use `SearchHero.tsx`)
 
 ### Background Image
 
-- **Asset:** `public/images/hero-kitchen.png` (luxury open-plan kitchen — wooden dining table, skylights, slate-gray island)
-- **Rendering:** `next/image` with `object-cover object-center`
+- **Asset:** `public/images/image_36.png` (luxury living room — floor-to-ceiling glazing, neutral sofas, golden-hour light)
+- **Rendering:** CSS `background-image` on the hero container with `background-size: cover` and `background-position: center` (`bg-cover bg-center bg-no-repeat`)
 
 ### Contrast Layers
 
@@ -105,11 +116,32 @@ Verdant Property/
 - **Title:** "Find Your Next Beautiful Home."
 - **Subtext:** "We help you find, buy, or rent the best houses in the United Kingdom. Simple, clean, and made for you."
 
+### Tagline (beneath SearchHub)
+
+- **Copy:** "Verdant Property — Curated homes across the United Kingdom"
+- **Style:** `text-[10px] uppercase tracking-[0.2em] font-light text-center`
+- **Colour:** solid `#FFFFFF` for crisp contrast against the living-room background
+
 ### Accreditation Badges
 
 Below subtext: **ARLA Propertymark** · **NAEA** · **The Property Ombudsman**
 
 Style: `text-[10px] uppercase tracking-widest text-white/50` with `border border-white/10`
+
+## Buy / Rent Search Heroes — Floating Card Layout
+
+**Component:** `src/components/search/SearchHero.tsx`  
+**Routes:** `/buy`, `/rent` (unchanged — separate from homepage hero)
+
+### Background Image
+
+- **Asset:** `public/search-hero.png`
+- **Rendering:** CSS `background-image` with `bg-cover bg-center bg-no-repeat`
+
+### Tagline (beneath search card)
+
+- **Copy:** "Verdant Property — Curated homes across the United Kingdom"
+- **Colour:** `text-white/40` (muted caption treatment — homepage tagline uses solid white instead)
 
 ## Header — Rigid Three-Column Grid
 
@@ -119,9 +151,53 @@ Desktop: `grid grid-cols-3 items-center w-full justify-between`
 |--------|-----------|----------|
 | 1 | `justify-self-start` | Buy, Rent, GBP £, EN |
 | 2 | `justify-self-center` | VERDANT PROPERTY masthead only |
-| 3 | `justify-self-end` | About, AI Concierge, My Account |
+| 3 | `justify-self-end` | My Home, TALK TO CHARLES, Sign In |
 
 Nav blur capsules on columns 1 and 3 when not scrolled. Mobile: hamburger, centred brand, shortlist heart.
+
+### Language Switcher (Mock i18n)
+
+**Context:** `src/context/LanguageContext.tsx` — global `EN` / `FR` / `DE` state  
+**Strings:** `src/lib/translations.ts`
+
+| Control | Behaviour |
+|---------|-----------|
+| Header `<select>` | `onChange` + option `onClick` update visible language code label |
+| SearchHero (`/buy`, `/rent`) | Headline, input placeholder, and search button swap per language |
+| SearchHub (homepage) | Placeholder and search button swap per language on Buy/Rent tabs |
+
+| Language | Buy headline | Rent headline | Placeholder | Button |
+|----------|--------------|---------------|-------------|--------|
+| EN | UK Property For Sale | UK Property To Rent | Enter postcode, city, town or station... | Search |
+| FR | Immobilier au Royaume-Uni à Vendre | Immobilier au Royaume-Uni à Louer | Saisissez un code postal, une ville... | RECHERCHER |
+| DE | Immobilien in Großbritannien zum Verkauf | Immobilien in Großbritannien zur Miete | Postleitzahl, Stadt eingeben... | SUCHEN |
+
+### Sign In Navigation
+
+All header **Sign In** links route to `/signin` (prototype sign-in page).
+
+## Popular Rental Searches — Homepage Grid
+
+**Component:** `src/components/home/PopularSearches.tsx`
+
+Three cards in ascending bedroom order (left → right):
+
+| Card | Title |
+|------|-------|
+| 1 | 2 Bedroom House |
+| 2 | 3 Bedroom House |
+| 3 | 4 Bedroom Family Home |
+
+## Sign-In Page — `/signin`
+
+**Route:** `src/app/signin/page.tsx`
+
+Minimalist luxury form centred on alabaster background:
+
+- Verdant Property serif masthead (links home)
+- Email + password fields with tracked micro labels
+- Full-width charcoal CTA button (`bg-[#0f1115]`, hover `#9C8466`)
+- Frosted card container (`bg-white/80`, subtle border + shadow)
 
 ## Search Hub — Reconstructed Layout
 
@@ -368,7 +444,8 @@ Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, und
 ## Phase 1 — Completed
 
 - [x] Alabaster & Slate colour system
-- [x] Bespoke kitchen hero image
+- [x] Bespoke homepage living-room hero image (`image_36.png`)
+- [x] Homepage hero tagline contrast fix (`#FFFFFF`)
 - [x] Desktop split hero layout
 - [x] Accreditation badges
 - [x] Header nav capsules + utilities (currency, language, account, shortlist)
@@ -382,6 +459,9 @@ Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, und
 - [x] AI Concierge drawer
 - [x] Back to Top button
 - [x] Split-screen Property Directory (`/properties`) with filter ribbon, feed + map panels
+- [x] Popular Rental Searches ascending card order (2 → 3 → 4 bedrooms)
+- [x] Language switcher with mock FR/DE search hero translations
+- [x] Sign-in page (`/signin`) with header navigation wired
 
 ## Phase 2 — Roadmap
 
@@ -389,6 +469,7 @@ Slide-out panel triggered by "AI Concierge" in navbar. Off-white background, und
 - Valuation dossier backend / email integration
 - Property detail pages (`/properties/[id]`)
 - Currency conversion API
+- Full-site i18n (beyond mock search hero strings)
 - Concierge LLM integration
 - Dedicated shortlist page
 - CMS integration

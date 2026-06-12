@@ -209,8 +209,8 @@ export default function ValuationModal({
             </div>
           ) : (
             <div className="transition-opacity duration-300">
-              <div className="rounded-xl bg-[#fdfdfc]/95 p-6">
-                <h2 className="font-serif text-2xl text-slate-900">
+              <div className="rounded-xl bg-[#F4F2EE]/95 p-6">
+                <h2 className="font-serif text-2xl text-[#0f1115]">
                   How many bedrooms?
                 </h2>
                 <p className={`mt-1 ${microLabel}`}>

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import ConciergeDrawer from "@/components/concierge/ConciergeDrawer";
+import { useLanguage } from "@/context/LanguageContext";
 import { useShortlist } from "@/context/ShortlistContext";
+import type { LanguageCode } from "@/lib/translations";
 
 const leftLinks = [
-  { href: "/properties", label: "Buy" },
-  { href: "/properties?mode=rent", label: "Rent" },
+  { href: "/buy", label: "Buy" },
+  { href: "/rent", label: "Rent" },
 ];
 
 const CURRENCIES = [
@@ -25,52 +26,32 @@ const LANGUAGES = [
 
 function NavCapsule({
   children,
-  scrolled,
 }: {
   children: React.ReactNode;
-  scrolled: boolean;
 }) {
-  if (scrolled) {
-    return <>{children}</>;
-  }
   return (
-    <div className="border border-white/5 bg-white/10 px-4 py-2 backdrop-blur-md">
+    <div className="border border-[#0f1115]/10 bg-black/[0.02] px-4 py-2 rounded-sm">
       {children}
     </div>
   );
 }
 
-const linkClass = (scrolled: boolean, mobile = false) =>
-  `whitespace-nowrap text-[10px] uppercase tracking-[0.2em] transition-colors ${
-    scrolled || mobile
-      ? "text-[#0f1115] hover:text-[#0f1115]/80 font-medium"
-      : "text-white/90 hover:text-white font-medium"
-  }`;
+const linkClass =
+  "whitespace-nowrap text-[10px] uppercase tracking-[0.2em] transition-colors text-[#0f1115] hover:text-[#9C8466] font-medium";
 
-const utilitySelectClass = (scrolled: boolean) =>
-  `cursor-pointer bg-transparent text-[10px] tracking-[0.15em] uppercase outline-none font-medium ${
-    scrolled
-      ? "text-[#0f1115] hover:text-[#0f1115]/80"
-      : "text-white/90 hover:text-white"
-  }`;
+const utilitySelectClass =
+  "cursor-pointer bg-transparent text-[10px] tracking-[0.15em] uppercase outline-none font-medium text-[#0f1115] hover:text-[#9C8466]";
 
 export default function Header() {
-  const pathname = usePathname();
-  const isPropertiesPage = pathname === "/properties";
-  
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [currency, setCurrency] = useState("GBP");
-  const [language, setLanguage] = useState("EN");
+  const { language, setLanguage } = useLanguage();
   const { count } = useShortlist();
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  function handleLanguageSelect(code: LanguageCode) {
+    setLanguage(code);
+  }
 
   useEffect(() => {
     if (menuOpen) {
@@ -91,26 +72,18 @@ export default function Header() {
   return (
     <>
       <header
-        className={
-          isPropertiesPage
-            ? "sticky top-0 bg-[#faf9f6]/90 backdrop-blur-md z-50 border-b border-black/5"
-            : `fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-                scrolled || menuOpen
-                  ? "border-b border-slate-200/80 bg-[#fdfdfc]/95 backdrop-blur-sm"
-                  : "bg-transparent"
-              }`
-        }
+        className="sticky top-0 bg-[#F4F2EE]/95 backdrop-blur-md z-50 border-b border-[#0f1115]/10"
       >
         <div className="mx-auto max-w-7xl px-6 py-5 lg:px-8">
           <div className="hidden w-full grid-cols-3 items-center justify-between lg:grid">
             <div className="justify-self-start">
-              <NavCapsule scrolled={scrolled || isPropertiesPage}>
+              <NavCapsule>
                 <nav className="flex items-center gap-3 xl:gap-5">
                   {leftLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={linkClass(scrolled || isPropertiesPage)}
+                      className={linkClass}
                     >
                       {link.label}
                     </Link>
@@ -118,7 +91,7 @@ export default function Header() {
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className={utilitySelectClass(scrolled || isPropertiesPage)}
+                    className={utilitySelectClass}
                     aria-label="Currency"
                   >
                     {CURRENCIES.map((c) => (
@@ -129,12 +102,18 @@ export default function Header() {
                   </select>
                   <select
                     value={language}
-                    onChange={(e) => setLanguage(e.target.value)}
-                    className={utilitySelectClass(scrolled || isPropertiesPage)}
+                    onChange={(e) =>
+                      handleLanguageSelect(e.target.value as LanguageCode)
+                    }
+                    className={utilitySelectClass}
                     aria-label="Language"
                   >
                     {LANGUAGES.map((l) => (
-                      <option key={l.value} value={l.value}>
+                      <option
+                        key={l.value}
+                        value={l.value}
+                        onClick={() => handleLanguageSelect(l.value as LanguageCode)}
+                      >
                         {l.label}
                       </option>
                     ))}
@@ -145,31 +124,25 @@ export default function Header() {
 
             <Link
               href="/"
-              className={`justify-self-center whitespace-nowrap font-serif text-lg uppercase tracking-[0.25em] transition-colors xl:text-xl ${
-                scrolled || isPropertiesPage ? "text-[#0f1115]" : "text-white"
-              }`}
+              className="justify-self-center whitespace-nowrap font-serif text-lg uppercase tracking-[0.25em] transition-colors xl:text-xl text-[#0f1115] hover:text-[#9C8466]"
             >
               Verdant Property
             </Link>
 
             <div className="justify-self-end">
-              <NavCapsule scrolled={scrolled || isPropertiesPage}>
+              <NavCapsule>
                 <div className="flex items-center gap-3 xl:gap-5">
-                  <Link href="/my-home" className={linkClass(scrolled || isPropertiesPage)}>
+                  <Link href="/my-home" className={linkClass}>
                     My Home
                   </Link>
                   <button
                     type="button"
                     onClick={() => setConciergeOpen(true)}
-                    className={`whitespace-nowrap text-[10px] uppercase tracking-[0.2em] transition-colors font-medium ${
-                      scrolled || isPropertiesPage
-                        ? "text-[#0f1115] hover:text-[#0f1115]/80"
-                        : "text-white hover:text-white/80"
-                    }`}
+                    className="whitespace-nowrap text-[10px] uppercase tracking-[0.2em] transition-colors font-medium text-[#0f1115] hover:text-[#9C8466]"
                   >
-                    AI Concierge
+                    TALK TO CHARLES
                   </button>
-                  <Link href="#signin" className={linkClass(scrolled || isPropertiesPage)}>
+                  <Link href="/signin" className={linkClass}>
                     Sign In
                   </Link>
                 </div>
@@ -181,9 +154,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className={`flex h-10 w-10 items-center justify-center transition-colors ${
-                scrolled || menuOpen || isPropertiesPage ? "text-slate-900" : "text-white"
-              }`}
+              className="flex h-10 w-10 items-center justify-center transition-colors text-[#0f1115] hover:text-[#9C8466]"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
@@ -210,18 +181,14 @@ export default function Header() {
 
             <Link
               href="/"
-              className={`text-center font-serif text-sm uppercase tracking-[0.2em] transition-colors sm:text-base ${
-                scrolled || menuOpen || isPropertiesPage ? "text-[#0f1115]" : "text-white"
-              }`}
+              className="text-center font-serif text-sm uppercase tracking-[0.2em] transition-colors sm:text-base text-[#0f1115] hover:text-[#9C8466]"
             >
               Verdant Property
             </Link>
 
             <Link
               href="/my-home"
-              className={`relative flex h-10 w-10 items-center justify-center transition-colors ${
-                scrolled || menuOpen || isPropertiesPage ? "text-[#0f1115]" : "text-white"
-              }`}
+              className="relative flex h-10 w-10 items-center justify-center transition-colors text-[#0f1115] hover:text-[#9C8466]"
               aria-label={`Shortlist (${count} items)`}
             >
               <svg
@@ -236,7 +203,7 @@ export default function Header() {
               >
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
-              <span className="absolute right-0 top-1 flex h-4 min-w-4 items-center justify-center bg-slate-900 px-1 text-[9px] font-medium text-white">
+              <span className="absolute right-0 top-1 flex h-4 min-w-4 items-center justify-center bg-[#0f1115] px-1 text-[9px] font-medium text-white">
                 {count}
               </span>
             </Link>
@@ -244,7 +211,7 @@ export default function Header() {
         </div>
 
         <div
-          className={`overflow-hidden border-t border-slate-200/80 bg-[#fdfdfc]/95 backdrop-blur-sm transition-all duration-300 lg:hidden ${
+          className={`overflow-hidden border-t border-[#0f1115]/10 bg-[#F4F2EE] transition-all duration-300 lg:hidden ${
             menuOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
@@ -254,7 +221,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-slate-600 transition-colors hover:text-[#0f1115]"
+                className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
               >
                 {link.label}
               </Link>
@@ -262,7 +229,7 @@ export default function Header() {
             <Link
               href="/my-home"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-slate-600 transition-colors hover:text-[#0f1115]"
+              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
               My Home
             </Link>
@@ -270,7 +237,7 @@ export default function Header() {
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="bg-transparent text-[10px] tracking-wider text-slate-600 outline-none uppercase font-medium"
+                className="bg-transparent text-[10px] tracking-wider text-[#0f1115]/70 outline-none uppercase font-medium"
                 aria-label="Currency"
               >
                 {CURRENCIES.map((c) => (
@@ -281,12 +248,18 @@ export default function Header() {
               </select>
               <select
                 value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className="bg-transparent text-[10px] tracking-wider text-slate-600 outline-none uppercase font-medium"
+                onChange={(e) =>
+                  handleLanguageSelect(e.target.value as LanguageCode)
+                }
+                className="bg-transparent text-[10px] tracking-wider text-[#0f1115]/70 outline-none uppercase font-medium"
                 aria-label="Language"
               >
                 {LANGUAGES.map((l) => (
-                  <option key={l.value} value={l.value}>
+                  <option
+                    key={l.value}
+                    value={l.value}
+                    onClick={() => handleLanguageSelect(l.value as LanguageCode)}
+                  >
                     {l.label}
                   </option>
                 ))}
@@ -295,21 +268,21 @@ export default function Header() {
             <button
               type="button"
               onClick={openConcierge}
-              className="py-3 text-left text-[10px] uppercase tracking-[0.2em] font-medium text-slate-900 transition-colors hover:text-slate-600"
+              className="py-3 text-left text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
-              AI Concierge
+              TALK TO CHARLES
             </button>
             <Link
-              href="#signin"
+              href="/signin"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-slate-600 transition-colors hover:text-[#0f1115]"
+              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
               Sign In
             </Link>
             <Link
               href="/my-home"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-slate-900 transition-colors hover:text-[#0f1115]"
+              className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115] transition-colors hover:text-[#9C8466]"
             >
               Shortlist ({count})
             </Link>

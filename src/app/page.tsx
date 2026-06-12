@@ -1,33 +1,24 @@
-import { Suspense } from "react";
 import Hero from "@/components/home/Hero";
-import PropertyGrid from "@/components/home/PropertyGrid";
+import PopularSearches from "@/components/home/PopularSearches";
+import HomeFloor from "@/components/home/HomeFloor";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Suspense
-        fallback={
-          <section className="bg-[#fdfdfc] px-6 py-28 lg:px-8 lg:py-36">
-            <div className="mx-auto max-w-7xl">
-              <p className="text-slate-600">Loading properties...</p>
-            </div>
-          </section>
-        }
-      >
-        <PropertyGrid />
-      </Suspense>
+      
+      <PopularSearches />
 
       <section
         id="about"
-        className="bg-[#fdfdfc] px-6 py-20 lg:px-8 lg:py-28"
+        className="bg-transparent px-6 py-20 lg:px-8 lg:py-28"
       >
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-6 h-px w-16 bg-gold" />
-          <h2 className="font-serif text-3xl text-slate-900">
+          <div className="mx-auto mb-6 h-px w-16 bg-[#9C8466]" />
+          <h2 className="font-serif text-3xl text-[#0f1115]">
             About Verdant Property
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-slate-600">
+          <p className="mt-6 text-base leading-relaxed text-[#0f1115]/80 font-light">
             Verdant Property specialises in the acquisition and presentation of
             premium residential real estate across the United Kingdom. Our approach
             is defined by editorial restraint, meticulous curation, and an
@@ -36,6 +27,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <HomeFloor />
     </>
   );
 }
