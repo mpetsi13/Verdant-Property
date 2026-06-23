@@ -34,16 +34,11 @@ const MAX_PRICE_OPTIONS = [
   { value: "20000000", label: "£20,000,000+" },
 ];
 
-<<<<<<< HEAD
 const inputClass =
   "w-full bg-transparent px-4 py-3.5 text-sm text-white placeholder:text-white/80 focus:outline-none";
 
 const selectClass =
   "search-select w-full bg-transparent px-4 py-3.5 text-sm text-white focus:outline-none md:pr-10";
-=======
-const fieldClass =
-  "w-full bg-transparent px-4 py-4 text-sm text-white placeholder-white/80 placeholder:text-white/80 focus:outline-none";
->>>>>>> 063a14cf3a0615c0d4a2ad3f344db7884cf826dc
 
 export default function SearchHub() {
   const router = useRouter();
@@ -168,57 +163,11 @@ export default function SearchHub() {
         </form>
       </div>
 
-<<<<<<< HEAD
       <ValuationModal
         isOpen={valuationOpen}
         onClose={() => setValuationOpen(false)}
         initialAddress={location}
       />
     </>
-=======
-      <form onSubmit={handleSubmit} className="mt-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-stretch md:gap-0">
-          <input
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Location, town, postcode..."
-            className={`${fieldClass} md:flex-1 md:border-r md:border-white/20`}
-            aria-label="Location"
-          />
-          <select
-            value={minBeds}
-            onChange={(e) => setMinBeds(e.target.value)}
-            className={`search-select ${fieldClass} md:w-36 md:shrink-0 md:border-r md:border-white/20 md:pr-10`}
-            aria-label="Minimum bedrooms"
-          >
-            {MIN_BEDS_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <select
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-            className={`search-select ${fieldClass} md:w-44 md:shrink-0 md:border-r md:border-white/20 md:pr-10`}
-            aria-label="Maximum price"
-          >
-            {MAX_PRICE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="w-full bg-white/90 px-8 py-4 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white md:w-auto md:shrink-0"
-          >
-            Search
-          </button>
-        </div>
-      </form>
-    </div>
->>>>>>> 063a14cf3a0615c0d4a2ad3f344db7884cf826dc
   );
 }

@@ -75,7 +75,6 @@ export default function Header() {
         className="sticky top-0 bg-[#F4F2EE]/95 backdrop-blur-md z-50 border-b border-[#0f1115]/10"
       >
         <div className="mx-auto max-w-7xl px-6 py-5 lg:px-8">
-<<<<<<< HEAD
           <div className="hidden w-full grid-cols-3 items-center justify-between lg:grid">
             <div className="justify-self-start">
               <NavCapsule>
@@ -122,27 +121,6 @@ export default function Header() {
                 </nav>
               </NavCapsule>
             </div>
-=======
-          {/* Desktop masthead */}
-          <div className="hidden items-center lg:grid lg:grid-cols-[1fr_auto_1fr]">
-            <nav
-              className={`flex items-center gap-6 justify-self-start px-4 py-2 rounded-none transition-all duration-300 ${
-                scrolled
-                  ? "bg-slate-900/5 border border-slate-900/5"
-                  : "bg-white/10 backdrop-blur-md border border-white/5"
-              }`}
-            >
-              {leftLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={linkClass(scrolled)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
->>>>>>> 063a14cf3a0615c0d4a2ad3f344db7884cf826dc
 
             <Link
               href="/"
@@ -151,7 +129,6 @@ export default function Header() {
               Verdant Property
             </Link>
 
-<<<<<<< HEAD
             <div className="justify-self-end">
               <NavCapsule>
                 <div className="flex items-center gap-3 xl:gap-5">
@@ -170,31 +147,6 @@ export default function Header() {
                   </Link>
                 </div>
               </NavCapsule>
-=======
-            <div
-              className={`flex items-center gap-6 justify-self-end px-4 py-2 rounded-none transition-all duration-300 ${
-                scrolled
-                  ? "bg-slate-900/5 border border-slate-900/5"
-                  : "bg-white/10 backdrop-blur-md border border-white/5"
-              }`}
-            >
-              {rightLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={linkClass(scrolled)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <button
-                type="button"
-                onClick={() => setConciergeOpen(true)}
-                className={linkClass(scrolled)}
-              >
-                AI Concierge
-              </button>
->>>>>>> 063a14cf3a0615c0d4a2ad3f344db7884cf826dc
             </div>
           </div>
 
