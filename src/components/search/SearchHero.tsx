@@ -2,30 +2,22 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useLanguage } from "@/context/LanguageContext";
-import { SEARCH_HERO_COPY } from "@/lib/translations";
+import {
+  useFormat,
+  useTranslations,
+} from "@/context/LocaleContext";
+import { MAX_PRICE_RENT_OPTIONS } from "@/lib/translations";
 
 interface SearchHeroProps {
   mode: "buy" | "rent";
 }
 
 const MIN_BEDS_OPTIONS = [
-  { value: "", label: "Min Beds" },
-  { value: "1", label: "1 Bed" },
-  { value: "2", label: "2 Beds" },
-  { value: "3", label: "3 Beds" },
-  { value: "4", label: "4 Beds" },
-  { value: "5", label: "5+ Beds" },
-];
-
-const MAX_PRICE_RENT_OPTIONS = [
-  { value: "", label: "Max Price" },
-  { value: "1000", label: "£1,000 pcm" },
-  { value: "1500", label: "£1,500 pcm" },
-  { value: "2000", label: "£2,000 pcm" },
-  { value: "3000", label: "£3,000 pcm" },
-  { value: "5000", label: "£5,000 pcm" },
-  { value: "10000", label: "£10,000+ pcm" },
+  { value: "", labelKey: "search.minBeds" },
+  { value: "0", labelKey: "directory.studio" },
+  { value: "2", label: "2" },
+  { value: "3", label: "3" },
+  { value: "5", label: "5+" },
 ];
 
 const PROPERTY_TYPES = ["Houses", "Flats", "Any"];
@@ -37,12 +29,24 @@ export default function SearchHero({ mode }: SearchHeroProps) {
   const [maxPrice, setMaxPrice] = useState("");
   const [selectedTypes, setSelectedTypes] = useState<string[]>(["Any"]);
 
-  const { language } = useLanguage();
-  const copy = SEARCH_HERO_COPY[language];
+  const { t } = useTranslations();
+  const { formatPrice } = useFormat();
 
   const isRent = mode === "rent";
-  const headline = copy.headline[mode];
-  const modeTag = isRent ? "TO RENT" : "FOR SALE";
+  const headline = isRent ? t("search.headlineRent") : t("search.headlineBuy");
+  const modeTag = isRent ? t("search.rent").toUpperCase() : t("search.buy").toUpperCase();
+
+  const rentPriceOptions = MAX_PRICE_RENT_OPTIONS.map((opt) => {
+    if (!opt.value) return { value: "", label: t("search.maxPrice") };
+    return { value: opt.value, label: `${formatPrice(opt.gbp!)} pm` };
+  });
+
+  function getMinBedsLabel(value: string) {
+    const opt = MIN_BEDS_OPTIONS.find((o) => o.value === value);
+    if (!opt) return t("search.minBeds");
+    if ("labelKey" in opt && opt.labelKey) return t(opt.labelKey);
+    return `${opt.label} ${t("directory.bedrooms").toLowerCase()}`;
+  }
 
   function toggleType(type: string) {
     if (type === "Any") {
@@ -50,9 +54,9 @@ export default function SearchHero({ mode }: SearchHeroProps) {
       return;
     }
     setSelectedTypes((prev) => {
-      const without = prev.filter((t) => t !== "Any");
+      const without = prev.filter((item) => item !== "Any");
       if (without.includes(type)) {
-        const next = without.filter((t) => t !== type);
+        const next = without.filter((item) => item !== type);
         return next.length === 0 ? ["Any"] : next;
       }
       return [...without, type];
@@ -67,7 +71,7 @@ export default function SearchHero({ mode }: SearchHeroProps) {
     if (isRent) {
       if (minBeds) params.set("minBeds", minBeds);
       if (maxPrice) params.set("maxPrice", maxPrice);
-      const types = selectedTypes.filter((t) => t !== "Any");
+      const types = selectedTypes.filter((item) => item !== "Any");
       if (types.length) params.set("types", types.join(","));
     }
     router.push(`/properties?${params.toString()}`);
@@ -75,14 +79,12 @@ export default function SearchHero({ mode }: SearchHeroProps) {
 
   return (
     <div className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-      {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/search-hero.png')" }}
         aria-hidden="true"
       />
 
-      {/* Dark gradient overlay */}
       <div
         className="absolute inset-0"
         style={{
@@ -92,7 +94,6 @@ export default function SearchHero({ mode }: SearchHeroProps) {
         aria-hidden="true"
       />
 
-      {/* Subtle vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -102,7 +103,6 @@ export default function SearchHero({ mode }: SearchHeroProps) {
         aria-hidden="true"
       />
 
-      {/* Floating search card */}
       <div className="relative z-10 w-full max-w-2xl mx-auto px-5">
         <div
           className="rounded-md px-8 py-10 md:px-10 md:py-12"
@@ -115,47 +115,42 @@ export default function SearchHero({ mode }: SearchHeroProps) {
               "0 32px 80px rgba(0,0,0,0.28), 0 8px 24px rgba(0,0,0,0.16)",
           }}
         >
-          {/* Mode tag */}
-          <p className="text-[9px] font-semibold tracking-[0.3em] uppercase text-[#9C8466] mb-3">
+          <p className="text-[9px] font-semibold tracking-[0.3em] uppercase text-gold mb-3">
             {modeTag}
           </p>
 
-          {/* Headline */}
-          <h1 className="font-serif text-[1.75rem] md:text-[2.1rem] font-medium text-[#0f1115] leading-tight mb-7">
+          <h1 className="font-serif text-[1.75rem] md:text-[2.1rem] font-medium text-charcoal leading-tight mb-7">
             {headline}
           </h1>
 
           <form onSubmit={handleSearch} noValidate>
-            {/* Search bar row */}
             <div className="flex gap-2 mb-4">
               <input
                 id={`${mode}-search-input`}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={copy.placeholder}
-                className="flex-1 bg-white border border-[#0f1115]/15 rounded-sm px-4 py-3 text-sm text-[#0f1115] placeholder-[#0f1115]/35 outline-none focus:border-[#9C8466] focus:ring-2 focus:ring-[#9C8466]/15 transition-all font-light"
+                placeholder={t("search.placeholderHero")}
+                className="flex-1 bg-white border border-charcoal/15 rounded-sm px-4 py-3 text-sm text-charcoal placeholder-charcoal/35 outline-none focus:border-gold focus:ring-2 focus:ring-gold/15 transition-all font-light"
                 aria-label="Search location"
               />
               <button
                 id={`${mode}-search-btn`}
                 type="submit"
-                className="bg-[#0f1115] text-white px-6 py-3 rounded-sm text-[10px] font-semibold tracking-[0.2em] uppercase hover:bg-[#9C8466] transition-colors whitespace-nowrap"
+                className="bg-charcoal text-white px-6 py-3 rounded-sm text-[10px] font-semibold tracking-[0.2em] uppercase hover:bg-gold hover:text-charcoal transition-colors whitespace-nowrap"
               >
-                {copy.searchButton}
+                {t("search.searchButton")}
               </button>
             </div>
 
-            {/* Rent-only filters */}
             {isRent && (
               <>
-                {/* Dropdowns */}
                 <div className="flex gap-2 mb-4">
-                  <div className="relative flex-1 cursor-pointer bg-white/80 border border-[#0f1115]/15 rounded-sm px-3.5 py-2.5 hover:border-[#9C8466] transition-colors flex items-center justify-between min-h-[38px]">
-                    <span className="text-[10px] uppercase tracking-[0.15em] font-medium text-[#0f1115] select-none">
-                      {MIN_BEDS_OPTIONS.find((o) => o.value === minBeds)?.label || "Min Beds"}
+                  <div className="relative flex-1 cursor-pointer bg-white/80 border border-charcoal/15 rounded-sm px-3.5 py-2.5 hover:border-gold transition-colors flex items-center justify-between min-h-[38px]">
+                    <span className="text-[10px] uppercase tracking-[0.15em] font-medium text-charcoal select-none">
+                      {getMinBedsLabel(minBeds)}
                     </span>
-                    <span className="text-[#0f1115]/40" aria-hidden="true">
+                    <span className="text-charcoal/40" aria-hidden="true">
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                         <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
@@ -165,21 +160,22 @@ export default function SearchHero({ mode }: SearchHeroProps) {
                       value={minBeds}
                       onChange={(e) => setMinBeds(e.target.value)}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      aria-label="Minimum bedrooms"
+                      aria-label={t("search.minBeds")}
                     >
                       {MIN_BEDS_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>
-                          {o.label}
+                          {getMinBedsLabel(o.value)}
                         </option>
                       ))}
                     </select>
                   </div>
 
-                  <div className="relative flex-1 cursor-pointer bg-white/80 border border-[#0f1115]/15 rounded-sm px-3.5 py-2.5 hover:border-[#9C8466] transition-colors flex items-center justify-between min-h-[38px]">
-                    <span className="text-[10px] uppercase tracking-[0.15em] font-medium text-[#0f1115] select-none">
-                      {MAX_PRICE_RENT_OPTIONS.find((o) => o.value === maxPrice)?.label || "Max Price"}
+                  <div className="relative flex-1 cursor-pointer bg-white/80 border border-charcoal/15 rounded-sm px-3.5 py-2.5 hover:border-gold transition-colors flex items-center justify-between min-h-[38px]">
+                    <span className="text-[10px] uppercase tracking-[0.15em] font-medium text-charcoal select-none">
+                      {rentPriceOptions.find((o) => o.value === maxPrice)?.label ||
+                        t("search.maxPrice")}
                     </span>
-                    <span className="text-[#0f1115]/40" aria-hidden="true">
+                    <span className="text-charcoal/40" aria-hidden="true">
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                         <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
@@ -189,9 +185,9 @@ export default function SearchHero({ mode }: SearchHeroProps) {
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      aria-label="Maximum price"
+                      aria-label={t("search.maxPrice")}
                     >
-                      {MAX_PRICE_RENT_OPTIONS.map((o) => (
+                      {rentPriceOptions.map((o) => (
                         <option key={o.value} value={o.value}>
                           {o.label}
                         </option>
@@ -200,9 +196,8 @@ export default function SearchHero({ mode }: SearchHeroProps) {
                   </div>
                 </div>
 
-                {/* Property type checkboxes */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] uppercase tracking-[0.15em] font-medium text-[#0f1115]/50 mr-1">
+                  <span className="text-[9px] uppercase tracking-[0.15em] font-medium text-charcoal/50 mr-1">
                     Type
                   </span>
                   {PROPERTY_TYPES.map((type) => {
@@ -213,8 +208,8 @@ export default function SearchHero({ mode }: SearchHeroProps) {
                         id={`rent-type-${type.toLowerCase()}`}
                         className={`flex items-center gap-1.5 cursor-pointer border rounded-sm px-3 py-1.5 transition-all select-none ${
                           checked
-                            ? "bg-[#0f1115] border-[#0f1115] text-white"
-                            : "bg-white border-[#0f1115]/15 text-[#0f1115]/60 hover:border-[#9C8466] hover:text-[#9C8466]"
+                            ? "bg-charcoal border-charcoal text-white"
+                            : "bg-white border-charcoal/15 text-charcoal/60 hover:border-gold hover:text-gold"
                         }`}
                       >
                         <input
@@ -236,9 +231,8 @@ export default function SearchHero({ mode }: SearchHeroProps) {
           </form>
         </div>
 
-        {/* Subtle caption beneath card */}
         <p className="mt-5 text-center text-[10px] uppercase tracking-[0.2em] text-white/40 font-light">
-          Verdant Property &mdash; Curated homes across the United Kingdom
+          {t("hero.tagline")}
         </p>
       </div>
     </div>

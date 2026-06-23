@@ -1,86 +1,392 @@
 [
   {
     "id": "vp-001",
-    "title": "6 Bedroom Detached Residence",
-    "price": 6750000,
-    "location": "Kensington, London",
-    "beds": 6,
-    "baths": 5,
-    "saft": 4200,
-    "imageUrl": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80",
-    "description": "An impeccably restored Victorian detached residence set behind private gates on one of Kensington's most coveted garden squares. Soaring reception rooms with original cornicing flow to a bespoke Bulthaup kitchen, while the principal suite commands sweeping views over manicured grounds. A rare offering of period grandeur with contemporary refinement.",
+    "listingMode": "rent",
+    "propertyType": "flat",
+    "title": {
+      "EN": "Modern Studio Flat",
+      "FR": "Studio moderne",
+      "DE": "Modernes Studio-Apartment"
+    },
+    "description": {
+      "EN": "A bright open-plan studio in a converted warehouse building, moments from Shoreditch High Street. High ceilings, integrated kitchen, and a private balcony overlooking a quiet courtyard.",
+      "FR": "Un studio lumineux en open-plan dans un entrepôt rénové, à deux pas de Shoreditch High Street. Hauts plafonds, cuisine intégrée et balcon privé sur cour.",
+      "DE": "Helles Studio in einem umgebauten Lagerhaus, nur wenige Schritte von der Shoreditch High Street. Hohe Decken, Einbauküche und privater Balkon zum Innenhof."
+    },
+    "price": 0,
+    "rentMonthly": 1650,
+    "location": "Shoreditch, London",
+    "beds": 0,
+    "baths": 1,
+    "sqft": 420,
+    "lat": 51.5245,
+    "lng": -0.078,
+    "imageUrl": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80",
     "status": "available",
-    "rentMonthly": 6500,
-    "tenure": "Freehold"
+    "tenure": "Leasehold"
   },
   {
     "id": "vp-002",
-    "title": "Georgian Townhouse",
-    "price": 4250000,
-    "location": "Chelsea, London",
-    "beds": 5,
-    "baths": 4,
-    "saft": 3100,
-    "imageUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
-    "description": "A distinguished Grade II listed Georgian townhouse arranged over five elegant floors in the heart of Chelsea. Sympathetically renovated to preserve its architectural integrity, the property features a sweeping staircase, panelled drawing room, and a tranquil walled garden. Moments from the King's Road and the Thames embankment.",
-    "status": "under_offer",
-    "rentMonthly": 4800,
-    "tenure": "Freehold"
+    "listingMode": "rent",
+    "propertyType": "flat",
+    "title": {
+      "EN": "City Centre Studio",
+      "FR": "Studio centre-ville",
+      "DE": "Studio in der Innenstadt"
+    },
+    "description": {
+      "EN": "Compact studio apartment in a secure city-centre block with concierge. Open living space, modern bathroom, and excellent transport links to Piccadilly and Victoria.",
+      "FR": "Studio compact dans une résidence sécurisée en centre-ville avec conciergerie. Espace ouvert, salle de bains moderne et excellentes liaisons vers Piccadilly et Victoria.",
+      "DE": "Kompaktes Studio in einer sicheren Innenstadtanlage mit Concierge. Offener Wohnbereich, modernes Bad und sehr gute Anbindung an Piccadilly und Victoria."
+    },
+    "price": 0,
+    "rentMonthly": 950,
+    "location": "Manchester City Centre",
+    "beds": 0,
+    "baths": 1,
+    "sqft": 380,
+    "lat": 53.4808,
+    "lng": -2.2426,
+    "imageUrl": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80",
+    "status": "available",
+    "tenure": "Leasehold"
   },
   {
     "id": "vp-003",
-    "title": "Contemporary Penthouse",
-    "price": 12500000,
-    "location": "Mayfair, London",
-    "beds": 4,
-    "baths": 4,
-    "saft": 3800,
-    "imageUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
-    "description": "A landmark penthouse occupying the entire upper floors of a prestigious Mayfair development, with uninterrupted panoramas across the London skyline. Floor-to-ceiling glazing, Calacatta marble throughout, and a private rooftop terrace with integrated landscaping define this trophy residence. Concierge, spa, and underground parking complete the offering.",
+    "listingMode": "rent",
+    "propertyType": "flat",
+    "title": {
+      "EN": "Harbourside Studio",
+      "FR": "Studio au bord du port",
+      "DE": "Studio an der Hafenpromenade"
+    },
+    "description": {
+      "EN": "Stylish studio overlooking Bristol's floating harbour. Floor-to-ceiling windows, underfloor heating, and a short walk to the city centre and Temple Meads station.",
+      "FR": "Studio élégant surplombant le port flottant de Bristol. Baies vitrées, chauffage au sol et à quelques minutes du centre-ville et de Temple Meads.",
+      "DE": "Stilvolles Studio mit Blick auf Bristols Hafenbecken. Bodentiefe Fenster, Fußbodenheizung und kurzer Weg ins Zentrum sowie zum Bahnhof Temple Meads."
+    },
+    "price": 0,
+    "rentMonthly": 1100,
+    "location": "Bristol Harbourside",
+    "beds": 0,
+    "baths": 1,
+    "sqft": 410,
+    "lat": 51.4477,
+    "lng": -2.5975,
+    "imageUrl": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80",
     "status": "available",
-    "rentMonthly": 12000,
     "tenure": "Leasehold"
   },
   {
     "id": "vp-004",
-    "title": "Grade II Listed Manor House",
-    "price": 3850000,
-    "location": "Cotswolds, Gloucestershire",
-    "beds": 8,
-    "baths": 6,
-    "saft": 6500,
-    "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
-    "description": "A magnificent Cotswold stone manor house dating from the early 18th century, set within twelve acres of formal gardens and ancient woodland. Retaining exceptional period features including a barrel-vaulted hall and inglenook fireplaces, the estate offers equestrian facilities and a separate coach house. Quintessential English country living at its finest.",
+    "listingMode": "rent",
+    "propertyType": "flat",
+    "title": {
+      "EN": "Two Bedroom Victorian Flat",
+      "FR": "Appartement victorien deux chambres",
+      "DE": "Victorianische Zwei-Zimmer-Wohnung"
+    },
+    "description": {
+      "EN": "A well-proportioned two-bedroom flat on the second floor of a Victorian terrace. Original fireplaces, sash windows, and a shared rear garden in a quiet Islington street.",
+      "FR": "Appartement de deux chambres au deuxième étage d'une maison victorienne. Cheminées d'origine, fenêtres à guillotine et jardin arrière partagé dans une rue calme d'Islington.",
+      "DE": "Zwei-Zimmer-Wohnung im zweiten Stock eines viktorianischen Reihenhauses. Original-Kamine, Sash-Fenster und gemeinsamer Garten in einer ruhigen Islington-Straße."
+    },
+    "price": 0,
+    "rentMonthly": 2400,
+    "location": "Islington, London",
+    "beds": 2,
+    "baths": 1,
+    "sqft": 780,
+    "lat": 51.5416,
+    "lng": -0.1022,
+    "imageUrl": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80",
     "status": "available",
-    "rentMonthly": 4200,
-    "tenure": "Freehold"
+    "tenure": "Leasehold"
   },
   {
     "id": "vp-005",
-    "title": "Riverside Villa",
-    "price": 2950000,
-    "location": "Richmond upon Thames, London",
-    "beds": 5,
-    "baths": 3,
-    "saft": 2800,
-    "imageUrl": "https://images.unsplash.com/photo-1605276374101-dee2a0ed3cd6?w=1200&q=80",
-    "description": "An architect-designed riverside villa positioned on the banks of the Thames, blending contemporary lines with natural materials. Expansive glazing captures south-facing water views, while open-plan living extends to a decked terrace and private mooring. Richmond Park and the town's celebrated dining scene are within easy reach.",
+    "listingMode": "rent",
+    "propertyType": "terraced",
+    "title": {
+      "EN": "Two Bedroom Terraced House",
+      "FR": "Maison mitoyenne deux chambres",
+      "DE": "Zweizimmer-Reihenhaus"
+    },
+    "description": {
+      "EN": "Charming two-bedroom terrace with a south-facing rear garden in the heart of Hackney. Recently updated kitchen, wood floors throughout, and close to London Fields.",
+      "FR": "Maison mitoyenne de charme avec jardin orienté au sud au cœur de Hackney. Cuisine récemment rénovée, parquet et proximité de London Fields.",
+      "DE": "Charmantes Zweizimmer-Reihenhaus mit südgewandtem Garten im Herzen von Hackney. Kürzlich erneuerte Küche, Holzböden und nahe London Fields."
+    },
+    "price": 0,
+    "rentMonthly": 2200,
+    "location": "Hackney, London",
+    "beds": 2,
+    "baths": 1,
+    "sqft": 820,
+    "lat": 51.545,
+    "lng": -0.0553,
+    "imageUrl": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80",
     "status": "under_offer",
-    "rentMonthly": 3200,
-    "tenure": "Freehold"
+    "tenure": "Leasehold"
   },
   {
     "id": "vp-006",
-    "title": "Edwardian Family Home",
-    "price": 5200000,
-    "location": "Hampstead, London",
-    "beds": 7,
-    "baths": 5,
-    "saft": 4600,
-    "imageUrl": "https://images.unsplash.com/photo-1600047509807-ba8f64d4e676?w=1200&q=80",
-    "description": "A substantial Edwardian family home on one of Hampstead's premier tree-lined avenues, offering generous proportions and exceptional natural light. The ground floor presents a series of elegant reception rooms opening to a landscaped rear garden, while the lower ground provides a cinema room and wine cellar. Within walking distance of the Heath and village amenities.",
+    "listingMode": "buy",
+    "propertyType": "flat",
+    "title": {
+      "EN": "Two Bedroom City Apartment",
+      "FR": "Appartement deux chambres en ville",
+      "DE": "Zwei-Zimmer-Stadtwohnung"
+    },
+    "description": {
+      "EN": "Modern two-bedroom apartment in a riverside development with gym and residents' lounge. Open-plan living, allocated parking, and a ten-minute walk to Leeds station.",
+      "FR": "Appartement moderne de deux chambres dans une résidence en bord de rivière avec salle de sport. Pièce de vie ouverte, parking attribué et dix minutes à pied de la gare de Leeds.",
+      "DE": "Moderne Zwei-Zimmer-Wohnung in einer Neubauanlage am Fluss mit Fitnessraum. Offener Wohnbereich, Stellplatz und zehn Minuten zu Fuß zum Bahnhof Leeds."
+    },
+    "price": 185000,
+    "rentMonthly": 0,
+    "location": "Leeds City Centre",
+    "beds": 2,
+    "baths": 1,
+    "sqft": 720,
+    "lat": 53.797,
+    "lng": -1.5524,
+    "imageUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80",
     "status": "available",
-    "rentMonthly": 5500,
     "tenure": "Leasehold"
+  },
+  {
+    "id": "vp-007",
+    "listingMode": "buy",
+    "propertyType": "maisonette",
+    "title": {
+      "EN": "Two Bedroom Maisonette",
+      "FR": "Maisonette deux chambres",
+      "DE": "Zwei-Zimmer-Maisonette"
+    },
+    "description": {
+      "EN": "Split-level maisonette with its own front door and a private roof terrace. Two double bedrooms, a galley kitchen, and excellent Peckham cafés and Overground links nearby.",
+      "FR": "Maisonette sur deux niveaux avec entrée privée et terrasse sur le toit. Deux chambres doubles, cuisine galley et cafés de Peckham à proximité.",
+      "DE": "Maisonette auf zwei Ebenen mit eigenem Eingang und privater Dachterrasse. Zwei Doppelzimmer, Galerieküche und gute Overground-Anbindung in Peckham."
+    },
+    "price": 425000,
+    "rentMonthly": 0,
+    "location": "Peckham, London",
+    "beds": 2,
+    "baths": 1,
+    "sqft": 850,
+    "lat": 51.47,
+    "lng": -0.0693,
+    "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+    "status": "available",
+    "tenure": "Leasehold"
+  },
+  {
+    "id": "vp-008",
+    "listingMode": "rent",
+    "propertyType": "terraced",
+    "title": {
+      "EN": "Three Bedroom Camden Terrace",
+      "FR": "Maison mitoyenne trois chambres à Camden",
+      "DE": "Dreizimmer-Reihenhaus in Camden"
+    },
+    "description": {
+      "EN": "Spacious three-bedroom Victorian terrace spread over three floors. Bay windows at the front, a modern extension to the rear, and moments from Regent's Park and Camden Market.",
+      "FR": "Maison victorienne spacieuse de trois chambres sur trois étages. Bow-windows à l'avant, extension moderne à l'arrière, proche de Regent's Park et Camden Market.",
+      "DE": "Geräumiges viktorianisches Dreizimmer-Reihenhaus auf drei Etagen. Erkerfenster vorne, moderner Anbau hinten, nahe Regent's Park und Camden Market."
+    },
+    "price": 0,
+    "rentMonthly": 3100,
+    "location": "Camden, London",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1100,
+    "lat": 51.539,
+    "lng": -0.1426,
+    "imageUrl": "https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=1200&q=80",
+    "status": "available",
+    "tenure": "Leasehold"
+  },
+  {
+    "id": "vp-009",
+    "listingMode": "rent",
+    "propertyType": "semi-detached",
+    "title": {
+      "EN": "Three Bedroom Semi-Detached Home",
+      "FR": "Maison jumelée trois chambres",
+      "DE": "Dreizimmer-Doppelhaushälfte"
+    },
+    "description": {
+      "EN": "Elegant semi-detached family home in Richmond with a large walled garden and off-street parking. Three bedrooms, two reception rooms, and a short walk to the Thames towpath.",
+      "FR": "Élégante maison jumelée à Richmond avec grand jardin clos et parking privé. Trois chambres, deux salons et promenade le long de la Tamise à proximité.",
+      "DE": "Elegante Doppelhaushälfte in Richmond mit großem ummauertem Garten und Stellplatz. Drei Schlafzimmer, zwei Wohnzimmer und kurzer Weg zum Themse-Uferweg."
+    },
+    "price": 0,
+    "rentMonthly": 3800,
+    "location": "Richmond, London",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1250,
+    "lat": 51.4613,
+    "lng": -0.3037,
+    "imageUrl": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80",
+    "status": "available",
+    "tenure": "Leasehold"
+  },
+  {
+    "id": "vp-010",
+    "listingMode": "buy",
+    "propertyType": "terraced",
+    "title": {
+      "EN": "Three Bedroom New Town Terrace",
+      "FR": "Maison mitoyenne trois chambres New Town",
+      "DE": "Dreizimmer-Reihenhaus in New Town"
+    },
+    "description": {
+      "EN": "Classic Georgian terrace in Edinburgh's New Town with original cornicing and working shutters. Three bedrooms, a dining kitchen, and a communal garden square.",
+      "FR": "Maison géorgienne classique dans le New Town d'Édimbourg avec moulures d'origine. Trois chambres, cuisine-salle à manger et jardin partagé.",
+      "DE": "Klassisches Georgian-Reihenhaus in Edinburghs New Town mit originaler Stuckdecke. Drei Schlafzimmer, Essküche und gemeinschaftlicher Garten."
+    },
+    "price": 385000,
+    "rentMonthly": 0,
+    "location": "Edinburgh New Town",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1050,
+    "lat": 55.9533,
+    "lng": -3.1883,
+    "imageUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
+    "status": "available",
+    "tenure": "Freehold"
+  },
+  {
+    "id": "vp-011",
+    "listingMode": "buy",
+    "propertyType": "semi-detached",
+    "title": {
+      "EN": "Three Bedroom Oxford Semi",
+      "FR": "Maison jumelée trois chambres à Oxford",
+      "DE": "Dreizimmer-Doppelhaushälfte in Oxford"
+    },
+    "description": {
+      "EN": "1930s semi-detached home in a quiet Oxford suburb with a south-facing garden and garage. Three bedrooms, a study, and excellent schools nearby.",
+      "FR": "Maison jumelée des années 1930 dans une banlieue calme d'Oxford avec jardin orienté au sud et garage. Trois chambres, bureau et écoles réputées à proximité.",
+      "DE": "Doppelhaushälfte aus den 1930er Jahren in einer ruhigen Oxford-Vorstadt mit Südgarten und Garage. Drei Schlafzimmer, Arbeitszimmer und gute Schulen in der Nähe."
+    },
+    "price": 525000,
+    "rentMonthly": 0,
+    "location": "Oxford",
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1180,
+    "lat": 51.752,
+    "lng": -1.2577,
+    "imageUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80",
+    "status": "under_offer",
+    "tenure": "Freehold"
+  },
+  {
+    "id": "vp-012",
+    "listingMode": "buy",
+    "propertyType": "detached",
+    "title": {
+      "EN": "Five Bedroom Detached Family Home",
+      "FR": "Maison individuelle cinq chambres",
+      "DE": "Freistehendes Fünf-Zimmer-Familienhaus"
+    },
+    "description": {
+      "EN": "Substantial detached home in Guildford with a double garage, landscaped garden, and open-plan kitchen-diner. Five bedrooms, three bathrooms, and close to outstanding schools.",
+      "FR": "Grande maison individuelle à Guildford avec double garage, jardin paysager et cuisine ouverte. Cinq chambres, trois salles de bains et écoles excellentes à proximité.",
+      "DE": "Großes freistehendes Haus in Guildford mit Doppelgarage, gepflegtem Garten und offener Küche. Fünf Schlafzimmer, drei Bäder und erstklassige Schulen in der Nähe."
+    },
+    "price": 1250000,
+    "rentMonthly": 0,
+    "location": "Guildford, Surrey",
+    "beds": 5,
+    "baths": 3,
+    "sqft": 2400,
+    "lat": 51.2362,
+    "lng": -0.5704,
+    "imageUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
+    "status": "available",
+    "tenure": "Freehold"
+  },
+  {
+    "id": "vp-013",
+    "listingMode": "buy",
+    "propertyType": "townhouse",
+    "title": {
+      "EN": "Five Bedroom Hampstead Townhouse",
+      "FR": "Maison de ville cinq chambres à Hampstead",
+      "DE": "Fünf-Zimmer-Stadthaus in Hampstead"
+    },
+    "description": {
+      "EN": "Imposing five-bedroom townhouse arranged over four floors on a prestigious Hampstead street. Wine cellar, cinema room, and a private patio garden. Walking distance to the Heath.",
+      "FR": "Maison de ville imposante de cinq chambres sur quatre étages dans une rue prestigieuse de Hampstead. Cave à vin, salle de cinéma et patio privé. Proche du Heath.",
+      "DE": "Imposives Fünf-Zimmer-Stadthaus auf vier Etagen in einer renommierten Hampstead-Straße. Weinkeller, Kinoraum und privater Patiogarten. Spaziergang zum Heath."
+    },
+    "price": 2850000,
+    "rentMonthly": 0,
+    "location": "Hampstead, London",
+    "beds": 5,
+    "baths": 4,
+    "sqft": 2800,
+    "lat": 51.5551,
+    "lng": -0.178,
+    "imageUrl": "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=1200&q=80",
+    "status": "available",
+    "tenure": "Freehold"
+  },
+  {
+    "id": "vp-014",
+    "listingMode": "rent",
+    "propertyType": "detached",
+    "title": {
+      "EN": "Five Bedroom Wimbledon Family Home",
+      "FR": "Maison familiale cinq chambres à Wimbledon",
+      "DE": "Fünf-Zimmer-Familienhaus in Wimbledon"
+    },
+    "description": {
+      "EN": "Detached Edwardian family home on a quiet Wimbledon road with a large rear garden and driveway. Five bedrooms, two reception rooms, and excellent local schools.",
+      "FR": "Maison familiale édouardienne individuelle dans une rue calme de Wimbledon avec grand jardin et allée. Cinq chambres, deux salons et excellentes écoles locales.",
+      "DE": "Freistehendes Edwardian-Familienhaus in einer ruhigen Wimbledon-Straße mit großem Garten und Auffahrt. Fünf Schlafzimmer, zwei Wohnzimmer und gute Schulen."
+    },
+    "price": 0,
+    "rentMonthly": 6500,
+    "location": "Wimbledon, London",
+    "beds": 5,
+    "baths": 3,
+    "sqft": 2200,
+    "lat": 51.4214,
+    "lng": -0.2064,
+    "imageUrl": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80",
+    "status": "available",
+    "tenure": "Leasehold"
+  },
+  {
+    "id": "vp-015",
+    "listingMode": "buy",
+    "propertyType": "detached",
+    "title": {
+      "EN": "Five Bedroom Cotswold Stone House",
+      "FR": "Maison en pierre cinq chambres dans les Cotswolds",
+      "DE": "Fünf-Zimmer-Haus aus Cotswold-Stein"
+    },
+    "description": {
+      "EN": "Beautiful Cotswold stone detached home with exposed beams, an Aga kitchen, and views over open countryside. Five bedrooms, inglenook fireplace, and a double garage.",
+      "FR": "Belle maison individuelle en pierre des Cotswolds avec poutres apparentes, cuisine avec Aga et vue sur la campagne. Cinq chambres, cheminée et double garage.",
+      "DE": "Schönes freistehendes Cotswold-Steinhaus mit sichtbaren Balken, Aga-Küche und Blick aufs Land. Fünf Schlafzimmer, Kamin und Doppelgarage."
+    },
+    "price": 975000,
+    "rentMonthly": 0,
+    "location": "Broadway, Cotswolds",
+    "beds": 5,
+    "baths": 3,
+    "sqft": 2100,
+    "lat": 51.833,
+    "lng": -1.8433,
+    "imageUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80",
+    "status": "available",
+    "tenure": "Freehold"
   }
 ]

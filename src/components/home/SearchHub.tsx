@@ -3,36 +3,27 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import ValuationModal from "@/components/valuation/ValuationModal";
-import { useLanguage } from "@/context/LanguageContext";
+import { useFormat, useLanguage, useTranslations } from "@/context/LocaleContext";
 import { SEARCH_HUB_COPY } from "@/lib/translations";
 
 type SearchTab = "buy" | "rent" | "valuation";
 
-const TABS: { id: SearchTab; label: string }[] = [
-  { id: "buy", label: "Buy" },
-  { id: "rent", label: "Rent" },
-  { id: "valuation", label: "Instant Valuation" },
+const TABS: { id: SearchTab; labelKey: string }[] = [
+  { id: "buy", labelKey: "search.buy" },
+  { id: "rent", labelKey: "search.rent" },
+  { id: "valuation", labelKey: "search.valuation" },
 ];
 
 const MIN_BEDS_OPTIONS = [
-  { value: "", label: "Min beds" },
-  { value: "1", label: "1+" },
+  { value: "", labelKey: "search.minBeds" },
+  { value: "0", label: "Studio" },
   { value: "2", label: "2+" },
   { value: "3", label: "3+" },
-  { value: "4", label: "4+" },
   { value: "5", label: "5+" },
-  { value: "6", label: "6+" },
 ];
 
-const MAX_PRICE_OPTIONS = [
-  { value: "", label: "Max price" },
-  { value: "2500000", label: "£2,500,000" },
-  { value: "5000000", label: "£5,000,000" },
-  { value: "7500000", label: "£7,500,000" },
-  { value: "10000000", label: "£10,000,000" },
-  { value: "15000000", label: "£15,000,000" },
-  { value: "20000000", label: "£20,000,000+" },
-];
+const MAX_PRICE_BUY = ["", "250000", "500000", "1000000", "2000000"];
+const MAX_PRICE_RENT = ["", "1500", "2500", "4000", "6500"];
 
 const inputClass =
   "w-full bg-transparent px-4 py-3.5 text-sm text-white placeholder:text-white/80 focus:outline-none";
@@ -49,8 +40,12 @@ export default function SearchHub() {
   const [valuationOpen, setValuationOpen] = useState(false);
 
   const { language } = useLanguage();
+  const { t } = useTranslations();
+  const { formatPrice } = useFormat();
   const copy = SEARCH_HUB_COPY[language];
   const isValuation = activeTab === "valuation";
+  const isRent = activeTab === "rent";
+  const maxPriceOptions = isRent ? MAX_PRICE_RENT : MAX_PRICE_BUY;
 
   function openValuationModal() {
     setValuationOpen(true);
@@ -71,7 +66,7 @@ export default function SearchHub() {
     if (maxPrice) params.set("maxPrice", maxPrice);
 
     const query = params.toString();
-    router.push(query ? `/?${query}#properties` : "/#properties");
+    router.push(query ? `/properties?${query}` : "/properties");
   }
 
   return (
@@ -89,7 +84,7 @@ export default function SearchHub() {
                   : "text-white/50 hover:bg-white/5 hover:text-white/80"
               }`}
             >
-              {tab.label}
+              {t(tab.labelKey)}
             </button>
           ))}
         </div>
@@ -105,7 +100,7 @@ export default function SearchHub() {
               }}
               placeholder={
                 isValuation
-                  ? "Enter postcode or street address..."
+                  ? t("search.valuationPlaceholder")
                   : copy.placeholder
               }
               className={`${inputClass} py-4 text-base`}
@@ -124,7 +119,7 @@ export default function SearchHub() {
                 >
                   {MIN_BEDS_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {option.labelKey ? t(option.labelKey) : option.label}
                     </option>
                   ))}
                 </select>
@@ -136,9 +131,9 @@ export default function SearchHub() {
                   className={selectClass}
                   aria-label="Maximum price"
                 >
-                  {MAX_PRICE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
+                  {maxPriceOptions.map((value) => (
+                    <option key={value || "any"} value={value}>
+                      {value ? formatPrice(Number(value)) : t("search.maxPrice")}
                     </option>
                   ))}
                 </select>
@@ -157,7 +152,7 @@ export default function SearchHub() {
               type="submit"
               className="w-full bg-white/90 px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-slate-900 transition-colors hover:bg-white"
             >
-              Start Valuation
+              {t("search.startValuation")}
             </button>
           )}
         </form>

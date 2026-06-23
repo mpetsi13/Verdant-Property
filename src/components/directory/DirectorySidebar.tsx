@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useFormat, useLanguage } from "@/context/LocaleContext";
 import { useShortlist } from "@/context/ShortlistContext";
-import { properties } from "@/lib/properties";
-import { formatPrice } from "@/lib/format";
+import { getLocalizedProperty, getPropertyImageUrl, properties } from "@/lib/properties";
 
 interface Message {
   sender: "user" | "charles";
@@ -18,6 +18,8 @@ interface DirectorySidebarProps {
 
 export default function DirectorySidebar({ isRent = false }: DirectorySidebarProps) {
   const { shortlist, recentlyViewed } = useShortlist();
+  const { language } = useLanguage();
+  const { formatPrice } = useFormat();
   
   // Look up full details for shortlisted properties
   const savedListings = properties.filter((prop) => shortlist.has(prop.id));
@@ -156,7 +158,14 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
             </p>
           ) : (
             <div className="grid grid-cols-3 gap-2">
-              {viewedListings.map((prop) => (
+              {viewedListings.map((prop) => {
+                const localized = getLocalizedProperty(prop, language);
+                const priceDisplay =
+                  prop.listingMode === "rent"
+                    ? formatPrice(prop.rentMonthly)
+                    : formatPrice(prop.price);
+
+                return (
                 <Link
                   key={prop.id}
                   href={`/properties/${prop.id}`}
@@ -164,8 +173,8 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE7E2] border border-[#0f1115]/5">
                     <Image
-                      src={prop.imageUrl}
-                      alt={prop.title}
+                      src={getPropertyImageUrl(prop)}
+                      alt={localized.title}
                       fill
                       sizes="100px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -175,10 +184,10 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
                     {prop.location.split(",")[0]}
                   </p>
                   <p className="text-[8px] text-[#0f1115] font-serif font-medium truncate">
-                    {formatPrice(prop.price)}
+                    {priceDisplay}
                   </p>
                 </Link>
-              ))}
+              )})}
             </div>
           )}
         </div>
@@ -297,7 +306,9 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
           </p>
         ) : (
           <div className="flex flex-col gap-2 max-h-[140px] overflow-y-auto scrollbar-none pr-1">
-            {savedListings.map((item) => (
+            {savedListings.map((item) => {
+              const localized = getLocalizedProperty(item, language);
+              return (
               <Link
                 key={item.id}
                 href={`/properties/${item.id}`}
@@ -305,8 +316,8 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
               >
                 <div className="relative w-10 h-10 overflow-hidden bg-[#EAE7E2] shrink-0 border border-[#0f1115]/5">
                   <Image
-                    src={item.imageUrl}
-                    alt={item.title}
+                    src={getPropertyImageUrl(item)}
+                    alt={localized.title}
                     fill
                     sizes="40px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -314,14 +325,15 @@ export default function DirectorySidebar({ isRent = false }: DirectorySidebarPro
                 </div>
                 <div className="min-w-0">
                   <h5 className="font-serif text-[11px] text-[#0f1115] font-medium truncate group-hover:text-[#9C8466] transition-colors leading-tight">
-                    {item.title}
+                    {localized.title}
                   </h5>
                   <p className="text-[8px] uppercase tracking-wider text-[#0f1115]/40 font-semibold mt-0.5">
                     {item.location}
                   </p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

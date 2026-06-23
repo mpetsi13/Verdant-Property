@@ -3,19 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ConciergeDrawer from "@/components/concierge/ConciergeDrawer";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLocale, useTranslations } from "@/context/LocaleContext";
+import { CURRENCY_OPTIONS, type CurrencyCode } from "@/lib/currency";
+
 import { useShortlist } from "@/context/ShortlistContext";
 import type { LanguageCode } from "@/lib/translations";
 
 const leftLinks = [
-  { href: "/buy", label: "Buy" },
-  { href: "/rent", label: "Rent" },
-];
-
-const CURRENCIES = [
-  { value: "GBP", label: "GBP £" },
-  { value: "EUR", label: "EUR €" },
-  { value: "USD", label: "USD $" },
+  { href: "/buy", labelKey: "nav.buy" },
+  { href: "/rent", labelKey: "nav.rent" },
 ];
 
 const LANGUAGES = [
@@ -45,8 +41,8 @@ const utilitySelectClass =
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
-  const [currency, setCurrency] = useState("GBP");
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, currency, setCurrency } = useLocale();
+  const { t } = useTranslations();
   const { count } = useShortlist();
 
   function handleLanguageSelect(code: LanguageCode) {
@@ -85,16 +81,16 @@ export default function Header() {
                       href={link.href}
                       className={linkClass}
                     >
-                      {link.label}
+                      {link.labelKey ? t(link.labelKey) : link.href}
                     </Link>
                   ))}
                   <select
                     value={currency}
-                    onChange={(e) => setCurrency(e.target.value)}
+                    onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
                     className={utilitySelectClass}
                     aria-label="Currency"
                   >
-                    {CURRENCIES.map((c) => (
+                    {CURRENCY_OPTIONS.map((c) => (
                       <option key={c.value} value={c.value}>
                         {c.label}
                       </option>
@@ -133,17 +129,17 @@ export default function Header() {
               <NavCapsule>
                 <div className="flex items-center gap-3 xl:gap-5">
                   <Link href="/my-home" className={linkClass}>
-                    My Home
+                    {t("nav.myHome")}
                   </Link>
                   <button
                     type="button"
                     onClick={() => setConciergeOpen(true)}
                     className="whitespace-nowrap text-[10px] uppercase tracking-[0.2em] transition-colors font-medium text-[#0f1115] hover:text-[#9C8466]"
                   >
-                    TALK TO CHARLES
+                    {t("nav.concierge")}
                   </button>
                   <Link href="/signin" className={linkClass}>
-                    Sign In
+                    {t("nav.signIn")}
                   </Link>
                 </div>
               </NavCapsule>
@@ -223,7 +219,7 @@ export default function Header() {
                 onClick={() => setMenuOpen(false)}
                 className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
             <Link
@@ -231,16 +227,16 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
               className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
-              My Home
+              {t("nav.myHome")}
             </Link>
             <div className="flex gap-4 py-3">
               <select
                 value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
                 className="bg-transparent text-[10px] tracking-wider text-[#0f1115]/70 outline-none uppercase font-medium"
                 aria-label="Currency"
               >
-                {CURRENCIES.map((c) => (
+                {CURRENCY_OPTIONS.map((c) => (
                   <option key={c.value} value={c.value}>
                     {c.label}
                   </option>
@@ -270,21 +266,21 @@ export default function Header() {
               onClick={openConcierge}
               className="py-3 text-left text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
-              TALK TO CHARLES
+              {t("nav.concierge")}
             </button>
             <Link
               href="/signin"
               onClick={() => setMenuOpen(false)}
               className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115]/70 transition-colors hover:text-[#0f1115]"
             >
-              Sign In
+              {t("nav.signIn")}
             </Link>
             <Link
               href="/my-home"
               onClick={() => setMenuOpen(false)}
               className="py-3 text-[10px] uppercase tracking-[0.2em] font-medium text-[#0f1115] transition-colors hover:text-[#9C8466]"
             >
-              Shortlist ({count})
+              {t("nav.shortlist")} ({count})
             </Link>
           </nav>
         </div>

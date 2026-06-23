@@ -9,9 +9,15 @@ export interface SearchFilters {
 
 export function filterProperties(
   properties: Property[],
-  filters: SearchFilters
+  filters: SearchFilters,
 ): Property[] {
+  const isRent = filters.mode === "rent";
+
   return properties.filter((property) => {
+    if (property.listingMode !== (isRent ? "rent" : "buy")) {
+      return false;
+    }
+
     if (filters.location) {
       const query = filters.location.toLowerCase();
       if (!property.location.toLowerCase().includes(query)) {
@@ -28,7 +34,8 @@ export function filterProperties(
 
     if (filters.maxPrice) {
       const maxPrice = Number(filters.maxPrice);
-      if (property.price > maxPrice) {
+      const targetPrice = isRent ? property.rentMonthly : property.price;
+      if (targetPrice > maxPrice) {
         return false;
       }
     }

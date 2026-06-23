@@ -4,15 +4,18 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useMemo, useEffect } from "react";
-import { properties } from "@/lib/properties";
-import { formatPrice, formatRentRates, formatSqft } from "@/lib/format";
+import { useFormat, useLanguage, useTranslations } from "@/context/LocaleContext";
 import { useShortlist } from "@/context/ShortlistContext";
+import { getLocalizedProperty, getPropertyImageUrl, properties } from "@/lib/properties";
 
 export default function PropertyDetailPage() {
   const params = useParams();
   const id = params.id as string;
 
   const { isShortlisted, toggleShortlist } = useShortlist();
+  const { language } = useLanguage();
+  const { t } = useTranslations();
+  const { formatPrice, formatRentRates, formatSqft, formatBedrooms } = useFormat();
 
   // Find the requested property
   const property = useMemo(() => {
@@ -23,13 +26,18 @@ export default function PropertyDetailPage() {
   const similarProperties = useMemo(() => {
     if (!property) return [];
     return properties
-      .filter((p) => p.id !== property.id)
+      .filter(
+        (p) =>
+          p.id !== property.id &&
+          p.listingMode === property.listingMode &&
+          p.beds === property.beds,
+      )
       .slice(0, 3);
   }, [property]);
 
   // Affordability Calculator States
-  const [purchasePrice, setPurchasePrice] = useState<number>(property?.price || 5000000);
-  const [downPayment, setDownPayment] = useState<number>((property?.price || 5000000) * 0.2);
+  const [purchasePrice, setPurchasePrice] = useState<number>(property?.price || 425000);
+  const [downPayment, setDownPayment] = useState<number>((property?.price || 425000) * 0.2);
   const [interestRate, setInterestRate] = useState<number>(4.5);
   const [loanTerm, setLoanTerm] = useState<number>(25);
 
@@ -63,24 +71,35 @@ export default function PropertyDetailPage() {
 
   if (!property) {
     return (
-      <div className="min-h-screen bg-[#F4F2EE] pt-32 pb-24 px-6 text-center">
-        <h2 className="font-serif text-2xl text-[#0f1115] font-light">
-          Residence Not Found
+      <div className="min-h-screen bg-alabaster pt-32 pb-24 px-6 text-center">
+        <h2 className="font-serif text-2xl text-charcoal font-light">
+          {t("property.notFound")}
         </h2>
-        <p className="text-sm text-[#0f1115]/50 mt-2">
-          The requested luxury property could not be located in our portfolio.
+        <p className="text-sm text-charcoal/50 mt-2">
+          {t("property.notFoundDesc")}
         </p>
         <Link
           href="/properties"
-          className="inline-block mt-6 border border-[#0f1115] bg-[#0f1115] text-[#F4F2EE] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] hover:bg-[#9C8466] hover:border-[#9C8466] hover:text-[#0f1115] transition-colors"
+          className="inline-block mt-6 border border-charcoal bg-charcoal text-alabaster px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] hover:bg-gold hover:border-gold hover:text-charcoal transition-colors"
         >
-          Return to Directory
+          {t("property.returnToDirectory")}
         </Link>
       </div>
     );
   }
 
   const isSaved = isShortlisted(property.id);
+  const localized = getLocalizedProperty(property, language);
+  const isRent = property.listingMode === "rent";
+  const enquireSubject = encodeURIComponent(
+    `${isRent ? "Rental enquiry" : "Purchase enquiry"}: ${localized.title}`,
+  );
+  const viewingSubject = encodeURIComponent(
+    `Viewing request: ${localized.title} (${property.id})`,
+  );
+  const priceDisplay = isRent
+    ? formatRentRates(property.rentMonthly)
+    : formatPrice(property.price);
 
   return (
     <div className="min-h-screen bg-[#F4F2EE] pt-28 pb-24 px-6 lg:px-16">
@@ -92,8 +111,8 @@ export default function PropertyDetailPage() {
           {/* Main Hero Lookbook Image */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAE7E2] shadow-sm">
             <Image
-              src={property.imageUrl}
-              alt={property.title}
+              src={getPropertyImageUrl(property)}
+              alt={localized.title}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 70vw"
@@ -135,29 +154,31 @@ export default function PropertyDetailPage() {
 
           {/* Heading Details */}
           <div>
-            <p className="tracking-[0.15em] text-[10px] uppercase text-[#0f1115]/40 font-semibold">
-              {property.status === "available" ? "AVAILABLE LISTING" : "UNDER OFFER"}
+            <p className="tracking-[0.15em] text-[10px] uppercase text-charcoal/40 font-semibold">
+              {property.status === "available"
+                ? t("property.available").toUpperCase()
+                : t("property.underOffer").toUpperCase()}
             </p>
             <h1 className="font-serif text-3xl lg:text-4xl text-[#0f1115] font-light leading-tight mt-2">
-              {property.title}
+              {localized.title}
             </h1>
             <p className="font-serif text-2xl text-[#0f1115] font-medium tracking-wide mt-3">
-              {formatRentRates(property.rentMonthly)}
+              {priceDisplay}
             </p>
 
             {/* Core Specs Grid */}
             <div className="grid grid-cols-3 gap-6 py-6 mt-8 border-y border-[#0f1115]/10">
               <div className="text-center lg:text-left">
-                <p className="text-[9px] uppercase tracking-widest text-[#0f1115]/40 font-semibold">Bedrooms</p>
-                <p className="font-serif text-2xl text-[#0f1115] mt-1 font-light">{property.beds}</p>
+                <p className="text-[9px] uppercase tracking-widest text-charcoal/40 font-semibold">{t("property.bedrooms")}</p>
+                <p className="font-serif text-2xl text-[#0f1115] mt-1 font-light">{formatBedrooms(property.beds)}</p>
               </div>
               <div className="text-center lg:text-left">
-                <p className="text-[9px] uppercase tracking-widest text-[#0f1115]/40 font-semibold">Bathrooms</p>
+                <p className="text-[9px] uppercase tracking-widest text-charcoal/40 font-semibold">{t("property.bathrooms")}</p>
                 <p className="font-serif text-2xl text-[#0f1115] mt-1 font-light">{property.baths}</p>
               </div>
               <div className="text-center lg:text-left">
-                <p className="text-[9px] uppercase tracking-widest text-[#0f1115]/40 font-semibold">Total Area</p>
-                <p className="font-serif text-2xl text-[#0f1115] mt-1 font-light">{formatSqft(property.saft)}</p>
+                <p className="text-[9px] uppercase tracking-widest text-charcoal/40 font-semibold">{t("property.totalArea")}</p>
+                <p className="font-serif text-2xl text-[#0f1115] mt-1 font-light">{formatSqft(property.sqft)}</p>
               </div>
             </div>
           </div>
@@ -166,7 +187,7 @@ export default function PropertyDetailPage() {
           <div>
             <h3 className="font-serif text-lg text-[#0f1115] font-light">Description</h3>
             <p className="mt-4 text-[#0f1115]/70 text-sm font-light leading-relaxed whitespace-pre-line">
-              {property.description}
+              {localized.description}
             </p>
           </div>
 
@@ -216,16 +237,17 @@ export default function PropertyDetailPage() {
           </div>
 
           {/* Monthly Cost Affordability Calculator */}
-          <div className="border-t border-[#0f1115]/10 pt-10">
-            <h3 className="font-serif text-lg text-[#0f1115] font-light mb-2">Cost Evaluation Calculator</h3>
-            <p className="text-[9px] uppercase tracking-widest text-[#0f1115]/40 mb-6 font-semibold">Estimate your monthly mortgage payments</p>
+          {!isRent && (
+          <div className="border-t border-charcoal/10 pt-10">
+            <h3 className="font-serif text-lg text-charcoal font-light mb-2">{t("property.affordability")}</h3>
+            <p className="text-[9px] uppercase tracking-widest text-charcoal/40 mb-6 font-semibold">{t("property.monthlyPayment")}</p>
             
             <div className="bg-[#EAE7E2]/40 border border-[#0f1115]/10 p-6 rounded-md flex flex-col md:flex-row gap-8">
               {/* Sliders Control Panel */}
               <div className="flex-1 flex flex-col gap-5">
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[#0f1115]/80 mb-2">
-                    <span>Purchase Price</span>
+                    <span>{t("property.purchasePrice")}</span>
                     <span>{formatPrice(purchasePrice)}</span>
                   </div>
                   <input
@@ -241,7 +263,7 @@ export default function PropertyDetailPage() {
 
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[#0f1115]/80 mb-2">
-                    <span>Down Payment</span>
+                    <span>{t("property.downPayment")}</span>
                     <span>{formatPrice(downPayment)}</span>
                   </div>
                   <input
@@ -257,7 +279,7 @@ export default function PropertyDetailPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[9px] uppercase tracking-widest text-[#0f1115]/40 mb-1 font-semibold">Interest Rate (%)</label>
+                    <label className="block text-[9px] uppercase tracking-widest text-charcoal/40 mb-1 font-semibold">{t("property.interestRate")}</label>
                     <input
                       type="number"
                       step={0.1}
@@ -268,7 +290,7 @@ export default function PropertyDetailPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[9px] uppercase tracking-widest text-[#0f1115]/40 mb-1 font-semibold">Term (Years)</label>
+                    <label className="block text-[9px] uppercase tracking-widest text-charcoal/40 mb-1 font-semibold">{t("property.termYears")}</label>
                     <input
                       type="number"
                       min={5}
@@ -283,28 +305,36 @@ export default function PropertyDetailPage() {
 
               {/* Dynamic Calculation Result */}
               <div className="md:w-1/3 flex flex-col justify-center items-center text-center bg-[#EAE7E2]/80 border border-[#0f1115]/10 p-6 rounded-md min-h-[160px]">
-                <p className="text-[9px] uppercase tracking-[0.2em] font-semibold text-[#0f1115]/40">Estimated Repayments</p>
+                <p className="text-[9px] uppercase tracking-[0.2em] font-semibold text-charcoal/40">{t("property.estimatedRepayments")}</p>
                 <p className="font-serif text-3xl text-[#0f1115] mt-3 font-semibold">
                   {formatPrice(Math.round(monthlyPayment))}
                 </p>
-                <p className="text-[9px] uppercase tracking-widest text-[#0f1115]/40 mt-1 font-semibold">per month</p>
+                <p className="text-[9px] uppercase tracking-widest text-charcoal/40 mt-1 font-semibold">{t("property.perMonth")}</p>
                 <div className="w-8 h-px bg-[#0f1115]/10 mt-4 mb-2" />
-                <p className="text-[9px] text-[#0f1115]/60 leading-normal max-w-[150px] font-light">
-                  Excluding local council taxes, utility overheads, and fees.
+                <p className="text-[9px] text-charcoal/60 leading-normal max-w-[150px] font-light">
+                  {t("property.calculatorNote")}
                 </p>
               </div>
             </div>
           </div>
+          )}
 
           {/* Similar Properties Lookbook Track */}
-          <div className="border-t border-[#0f1115]/10 pt-16">
-            <h3 className="font-serif text-2xl text-[#0f1115] font-light">Similar Properties</h3>
+          <div className="border-t border-charcoal/10 pt-16">
+            <h3 className="font-serif text-2xl text-charcoal font-light">{t("property.similar")}</h3>
             <p className="tracking-[0.15em] text-[10px] uppercase text-[#0f1115]/40 font-semibold mt-1 mb-8">
               Explore similar Curated listings
             </p>
 
             <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
-              {similarProperties.map((prop) => (
+              {similarProperties.map((prop) => {
+                const similar = getLocalizedProperty(prop, language);
+                const similarPrice =
+                  prop.listingMode === "rent"
+                    ? formatRentRates(prop.rentMonthly)
+                    : formatPrice(prop.price);
+
+                return (
                 <div
                   key={prop.id}
                   className="min-w-[280px] w-[280px] snap-start group cursor-pointer"
@@ -312,8 +342,8 @@ export default function PropertyDetailPage() {
                   <Link href={`/properties/${prop.id}`}>
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE7E2]">
                       <Image
-                        src={prop.imageUrl}
-                        alt={prop.title}
+                        src={getPropertyImageUrl(prop)}
+                        alt={similar.title}
                         fill
                         sizes="280px"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -324,15 +354,15 @@ export default function PropertyDetailPage() {
                         {prop.location}
                       </p>
                       <h4 className="font-serif text-base text-[#0f1115] mt-1 font-light leading-tight group-hover:text-[#9C8466] transition-colors">
-                        {prop.title}
+                        {similar.title}
                       </h4>
                       <p className="font-serif text-sm text-[#0f1115] font-medium mt-1">
-                        {formatPrice(prop.price)}
+                        {similarPrice}
                       </p>
                     </div>
                   </Link>
                 </div>
-              ))}
+              )})}
             </div>
           </div>
 
@@ -356,37 +386,40 @@ export default function PropertyDetailPage() {
             </div>
 
             {/* Advisor Message Pitch */}
-            <div className="text-xs text-[#0f1115]/60 leading-relaxed font-light">
-              <p>
-                Interested in viewing this luxury residence? Contact our private desk to coordinate an exclusive presentation and discuss acquisitions parameters.
-              </p>
+            <div className="text-xs text-charcoal/60 leading-relaxed font-light">
+              <p>{t("property.advisorPitch")}</p>
             </div>
 
-            {/* Contacts CTA Action Buttons */}
             <div className="flex flex-col gap-3">
               <a
-                href="tel:+442079460958"
-                className="w-full text-center border-2 border-[#0f1115] bg-transparent text-[#0f1115] hover:bg-[#0f1115] hover:text-[#F4F2EE] transition-all duration-300 py-3 text-[10px] tracking-widest uppercase font-semibold cursor-pointer"
+                href={`mailto:enquiries@verdantproperty.co.uk?subject=${viewingSubject}`}
+                className="w-full text-center bg-charcoal border border-charcoal text-white hover:bg-gold hover:border-gold hover:text-charcoal transition-all duration-300 py-3 text-[10px] tracking-widest uppercase font-semibold cursor-pointer"
               >
-                Call Agent
+                {t("property.bookViewing")}
               </a>
               <a
-                href="mailto:c.sterling@verdantproperty.com?subject=Exclusive Inquiry: Charles Sterling"
-                className="w-full text-center bg-[#0f1115] border border-[#0f1115] text-white hover:bg-[#9C8466] hover:border-[#9C8466] hover:text-[#0f1115] transition-all duration-300 py-3 text-[10px] tracking-widest uppercase font-semibold cursor-pointer"
+                href={`mailto:enquiries@verdantproperty.co.uk?subject=${enquireSubject}`}
+                className="w-full text-center border-2 border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-alabaster transition-all duration-300 py-3 text-[10px] tracking-widest uppercase font-semibold cursor-pointer"
               >
-                Email Agent
+                {t("property.enquire")}
+              </a>
+              <a
+                href="tel:+442079460958"
+                className="w-full text-center border border-charcoal/20 bg-transparent text-charcoal hover:border-charcoal transition-all duration-300 py-3 text-[10px] tracking-widest uppercase font-semibold cursor-pointer"
+              >
+                {t("property.callAgent")}
               </a>
             </div>
 
             {/* Quick Listing Info */}
             <div className="bg-[#EAE7E2]/40 p-4 border border-[#0f1115]/10 text-[9px] uppercase tracking-widest text-[#0f1115]/50 font-medium flex flex-col gap-2 rounded-sm">
               <div className="flex justify-between">
-                <span>Reference</span>
+                <span>{t("property.reference")}</span>
                 <span className="text-[#0f1115]/70 font-semibold">{property.id.toUpperCase()}</span>
               </div>
               <div className="flex justify-between">
                 <span>Descriptor</span>
-                <span className="text-[#0f1115]/70 font-semibold">{property.title.split(" ").slice(-1)[0]}</span>
+                <span className="text-[#0f1115]/70 font-semibold">{localized.title.split(" ").slice(-1)[0]}</span>
               </div>
             </div>
 

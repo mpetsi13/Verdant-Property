@@ -1,6 +1,7 @@
 "use client";
 
 import type { DirectoryFilters } from "@/lib/directory";
+import { useTranslations } from "@/context/LocaleContext";
 
 interface DirectoryFilterRibbonProps {
   filters: DirectoryFilters;
@@ -9,16 +10,18 @@ interface DirectoryFilterRibbonProps {
 }
 
 const selectClass =
-  "cursor-pointer border-0 bg-transparent text-[10px] uppercase tracking-widest text-[#0f1115]/60 outline-none transition-colors hover:text-[#0f1115] font-medium";
+  "cursor-pointer border-0 bg-transparent text-[10px] font-medium uppercase tracking-widest text-[#0f1115]/60 outline-none transition-colors hover:text-[#0f1115]";
 
 export default function DirectoryFilterRibbon({
   filters,
   onChange,
   isRent,
 }: DirectoryFilterRibbonProps) {
+  const { t } = useTranslations();
+
   function update<K extends keyof DirectoryFilters>(
     key: K,
-    value: DirectoryFilters[K]
+    value: DirectoryFilters[K],
   ) {
     onChange({ ...filters, [key]: value });
   }
@@ -28,59 +31,60 @@ export default function DirectoryFilterRibbon({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 lg:gap-x-10">
           <label className="flex items-center gap-2">
-            <span className="tracking-widest text-[10px] uppercase text-[#0f1115]/40 font-semibold">
-              Price Range
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#0f1115]/40">
+              {t("directory.priceRange")}
             </span>
             <select
               value={filters.priceRange}
               onChange={(e) =>
                 update(
                   "priceRange",
-                  e.target.value as DirectoryFilters["priceRange"]
+                  e.target.value as DirectoryFilters["priceRange"],
                 )
               }
               className={selectClass}
-              aria-label="Price range"
+              aria-label={t("directory.priceRange")}
             >
               {isRent ? (
                 <>
-                  <option value="any">Any Price</option>
-                  <option value="under_5k">Up to £5,000 pm</option>
-                  <option value="5k_10k">£5,000 – £10,000 pm</option>
-                  <option value="over_10k">£10,000+ pm</option>
+                  <option value="any">{t("priceFilters.any")}</option>
+                  <option value="under_1500">{t("priceFilters.rentUnder1500")}</option>
+                  <option value="1500_2500">{t("priceFilters.rent1500to2500")}</option>
+                  <option value="2500_4000">{t("priceFilters.rent2500to4000")}</option>
+                  <option value="over_4000">{t("priceFilters.rentOver4000")}</option>
                 </>
               ) : (
                 <>
-                  <option value="any">Any Price</option>
-                  <option value="under_3m">Up to £3M</option>
-                  <option value="3m_5m">£3M – £5M</option>
-                  <option value="5m_10m">£5M – £10M</option>
-                  <option value="over_10m">£10M+</option>
+                  <option value="any">{t("priceFilters.any")}</option>
+                  <option value="under_250k">{t("priceFilters.buyUnder250")}</option>
+                  <option value="250k_500k">{t("priceFilters.buy250to500")}</option>
+                  <option value="500k_1m">{t("priceFilters.buy500to1m")}</option>
+                  <option value="over_1m">{t("priceFilters.buyOver1m")}</option>
                 </>
               )}
             </select>
           </label>
 
           <label className="flex items-center gap-2">
-            <span className="tracking-widest text-[10px] uppercase text-[#0f1115]/40 font-semibold">
-              Bedrooms
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#0f1115]/40">
+              {t("directory.bedrooms")}
             </span>
             <select
               value={filters.bedrooms}
               onChange={(e) =>
                 update(
                   "bedrooms",
-                  e.target.value as DirectoryFilters["bedrooms"]
+                  e.target.value as DirectoryFilters["bedrooms"],
                 )
               }
               className={selectClass}
-              aria-label="Bedrooms"
+              aria-label={t("directory.bedrooms")}
             >
-              <option value="any">Any</option>
-              <option value="4">4+</option>
+              <option value="any">{t("directory.any")}</option>
+              <option value="studio">{t("directory.studio")}</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
               <option value="5">5+</option>
-              <option value="6">6+</option>
-              <option value="7">7+</option>
             </select>
           </label>
         </div>
@@ -89,11 +93,18 @@ export default function DirectoryFilterRibbon({
           <button
             type="button"
             onClick={() =>
-              update("sort", filters.sort === "price_desc" ? "price_asc" : "price_desc")
+              update(
+                "sort",
+                filters.sort === "price_desc" ? "price_asc" : "price_desc",
+              )
             }
-            className="text-[10px] uppercase tracking-widest text-[#0f1115]/60 hover:text-[#0f1115] transition-colors font-semibold cursor-pointer"
+            className="cursor-pointer text-[10px] font-semibold uppercase tracking-widest text-[#0f1115]/60 transition-colors hover:text-[#0f1115]"
           >
-            SORT: PRICE ({filters.sort === "price_desc" ? "HIGH TO LOW" : "LOW TO HIGH"})
+            {t("directory.sortPrice")} (
+            {filters.sort === "price_desc"
+              ? t("directory.highToLow")
+              : t("directory.lowToHigh")}
+            )
           </button>
         </div>
       </div>

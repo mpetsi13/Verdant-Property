@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useShortlist } from "@/context/ShortlistContext";
-import { properties } from "@/lib/properties";
 import DirectoryFeedCard from "@/components/directory/DirectoryFeedCard";
-import { formatPrice } from "@/lib/format";
+import { useFormat, useLanguage } from "@/context/LocaleContext";
+import { useShortlist } from "@/context/ShortlistContext";
+import { getLocalizedProperty, getPropertyImageUrl, properties } from "@/lib/properties";
 
 export default function MyHomePortal() {
   const { shortlist, recentlyViewed } = useShortlist();
+  const { language } = useLanguage();
+  const { formatPrice } = useFormat();
 
   // Look up full details for shortlisted properties
   const savedListings = properties.filter((prop) => shortlist.has(prop.id));
@@ -86,7 +88,14 @@ export default function MyHomePortal() {
             </p>
           ) : (
             <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
-              {viewedListings.map((prop) => (
+              {viewedListings.map((prop) => {
+                const localized = getLocalizedProperty(prop, language);
+                const priceDisplay =
+                  prop.listingMode === "rent"
+                    ? formatPrice(prop.rentMonthly)
+                    : formatPrice(prop.price);
+
+                return (
                 <div
                   key={prop.id}
                   className="min-w-[280px] w-[280px] snap-start group cursor-pointer"
@@ -94,8 +103,8 @@ export default function MyHomePortal() {
                   <Link href={`/properties/${prop.id}`}>
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE7E2]">
                       <Image
-                        src={prop.imageUrl}
-                        alt={prop.title}
+                        src={getPropertyImageUrl(prop)}
+                        alt={localized.title}
                         fill
                         sizes="280px"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -106,15 +115,15 @@ export default function MyHomePortal() {
                         {prop.location}
                       </p>
                       <h4 className="font-serif text-base text-[#0f1115] mt-1 font-light leading-tight group-hover:text-[#9C8466] transition-colors">
-                        {prop.title}
+                        {localized.title}
                       </h4>
                       <p className="font-serif text-sm text-[#0f1115] font-medium mt-1">
-                        {formatPrice(prop.price)}
+                        {priceDisplay}
                       </p>
                     </div>
                   </Link>
                 </div>
-              ))}
+              )})}
             </div>
           )}
         </div>

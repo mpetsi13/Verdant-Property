@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { useTranslations } from "@/context/LocaleContext";
 
 type ValuationStep = 1 | 2 | 3;
 
@@ -8,11 +9,11 @@ type PropertyType = "house" | "apartment" | "maisonette" | "penthouse";
 
 type BedroomCount = "1" | "2" | "3" | "4" | "5+";
 
-const PROPERTY_TYPES: { id: PropertyType; label: string }[] = [
-  { id: "house", label: "House" },
-  { id: "apartment", label: "Apartment" },
-  { id: "maisonette", label: "Maisonette" },
-  { id: "penthouse", label: "Penthouse" },
+const PROPERTY_TYPE_IDS: PropertyType[] = [
+  "house",
+  "apartment",
+  "maisonette",
+  "penthouse",
 ];
 
 const BEDROOM_OPTIONS: BedroomCount[] = ["1", "2", "3", "4", "5+"];
@@ -31,6 +32,7 @@ export default function ValuationModal({
   onClose,
   initialAddress = "",
 }: ValuationModalProps) {
+  const { t } = useTranslations();
   const [step, setStep] = useState<ValuationStep>(1);
   const [address, setAddress] = useState(initialAddress);
   const [propertyType, setPropertyType] = useState<PropertyType | null>(null);
@@ -95,7 +97,7 @@ export default function ValuationModal({
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="Instant Valuation"
+        aria-label={t("valuation.title")}
       >
         <div
           className={`relative w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white/15 p-8 pt-10 shadow-2xl backdrop-blur-xl transition-transform duration-300 ${
@@ -134,12 +136,8 @@ export default function ValuationModal({
           {submitted ? (
             <div className="text-center">
               <h2 className="font-serif text-2xl text-white">
-                Valuation Dossier Requested
+                {t("valuation.submitted")}
               </h2>
-              <p className={`mt-4 leading-relaxed ${microLabel}`}>
-                Our advisory team will prepare a bespoke valuation for your{" "}
-                {propertyType} at {address}. We will be in touch shortly.
-              </p>
               <button
                 type="button"
                 onClick={handleClose}
@@ -161,7 +159,7 @@ export default function ValuationModal({
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Enter postcode or street address..."
+                  placeholder={t("search.valuationPlaceholder")}
                   className="w-full border-0 border-b border-white/30 bg-transparent py-3 text-base text-white placeholder:text-white/50 focus:border-white focus:outline-none"
                   autoFocus
                 />
@@ -184,18 +182,18 @@ export default function ValuationModal({
               </p>
               <p className={`mt-1 ${microLabel}`}>{address}</p>
               <div className="mt-8 grid grid-cols-2 gap-3">
-                {PROPERTY_TYPES.map((type) => (
+                {PROPERTY_TYPE_IDS.map((typeId) => (
                   <button
-                    key={type.id}
+                    key={typeId}
                     type="button"
-                    onClick={() => handlePropertyTypeSelect(type.id)}
+                    onClick={() => handlePropertyTypeSelect(typeId)}
                     className={`mx-auto flex min-h-[5.5rem] w-full items-center justify-center border px-4 py-8 text-center transition-all duration-300 hover:scale-[1.02] ${
-                      propertyType === type.id
+                      propertyType === typeId
                         ? "border-slate-700 bg-white/20"
                         : "border-white/10 bg-transparent hover:border-slate-700"
                     }`}
                   >
-                    <span className={microLabel}>{type.label}</span>
+                    <span className={microLabel}>{t(`valuation.${typeId}`)}</span>
                   </button>
                 ))}
               </div>
@@ -252,7 +250,7 @@ export default function ValuationModal({
                   disabled={!bedrooms}
                   className="mt-8 w-full bg-slate-900 px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Generate Valuation Dossier
+                  {t("valuation.generate")}
                 </button>
                 <button
                   type="button"

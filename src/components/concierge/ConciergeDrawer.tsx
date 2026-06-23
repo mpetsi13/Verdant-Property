@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { useTranslations } from "@/context/LocaleContext";
 
 interface ConciergeDrawerProps {
   isOpen: boolean;
@@ -12,16 +13,15 @@ interface Message {
   content: string;
 }
 
-const WELCOME_MESSAGE: Message = {
-  role: "assistant",
-  content:
-    "Welcome to the Verdant Digital Concierge. I can help you explore our portfolio, refine your search criteria, or guide you toward the right neighbourhood. How may I assist you today?",
-};
-
 export default function ConciergeDrawer({ isOpen, onClose }: ConciergeDrawerProps) {
-  const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
+  const { t, language } = useTranslations();
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages([{ role: "assistant", content: t("concierge.welcome") }]);
+  }, [language, t]);
 
   useEffect(() => {
     if (isOpen) {
@@ -48,8 +48,7 @@ export default function ConciergeDrawer({ isOpen, onClose }: ConciergeDrawerProp
       { role: "user", content: trimmed },
       {
         role: "assistant",
-        content:
-          "Thank you for your enquiry. Our concierge team will review your request and respond with tailored property recommendations shortly.",
+        content: t("concierge.reply"),
       },
     ]);
     setInput("");
@@ -74,7 +73,7 @@ export default function ConciergeDrawer({ isOpen, onClose }: ConciergeDrawerProp
       >
         <header className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
           <h2 className="font-serif text-sm uppercase tracking-[0.25em] text-slate-900">
-            Verdant Digital Concierge
+            {t("concierge.title")}
           </h2>
           <button
             type="button"
@@ -124,7 +123,7 @@ export default function ConciergeDrawer({ isOpen, onClose }: ConciergeDrawerProp
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about a property or location..."
+            placeholder={t("concierge.placeholder")}
             className="w-full border-b border-slate-300 bg-transparent py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-900"
           />
         </form>

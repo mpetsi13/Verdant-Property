@@ -2,14 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  formatPrice,
-  formatRentRates,
-  formatStatusUppercase,
-  formatSqft,
-} from "@/lib/format";
-import type { Property } from "@/types/property";
+import { useFormat, useLanguage, useTranslations } from "@/context/LocaleContext";
 import { useShortlist } from "@/context/ShortlistContext";
+import { getLocalizedProperty, getPropertyImageUrl } from "@/lib/properties";
+import type { Property } from "@/types/property";
 
 interface DirectoryFeedCardProps {
   property: Property;
@@ -28,7 +24,12 @@ export default function DirectoryFeedCard({
   density = 1,
   isRent = false,
 }: DirectoryFeedCardProps) {
-  const baseId = property.id.split("-page-")[0];
+  const baseId = property.id;
+  const { language } = useLanguage();
+  const { t } = useTranslations();
+  const { formatPrice, formatRentRates, formatStatusUppercase, formatSqft, formatBedrooms } =
+    useFormat();
+  const localized = getLocalizedProperty(property, language);
   const { isShortlisted, toggleShortlist, addToRecentlyViewed } = useShortlist();
   const isSaved = isShortlisted(baseId);
 
@@ -58,8 +59,8 @@ export default function DirectoryFeedCard({
           <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
             <Link href={`/properties/${baseId}`} className="block h-full w-full cursor-pointer">
               <Image
-                src={property.imageUrl}
-                alt={property.title}
+                src={getPropertyImageUrl(property)}
+                alt={localized.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -99,7 +100,7 @@ export default function DirectoryFeedCard({
               </p>
               <Link href={`/properties/${baseId}`} className="block hover:opacity-80 transition-opacity cursor-pointer">
                 <h3 className="mt-3 font-serif text-2xl lg:text-3xl text-[#0f1115] font-light leading-tight tracking-wide hover:text-[#9C8466] transition-colors">
-                  {property.title}
+                  {localized.title}
                 </h3>
               </Link>
               <p className="mt-3 font-serif text-lg lg:text-xl text-[#0f1115] font-medium tracking-wide">
@@ -109,11 +110,11 @@ export default function DirectoryFeedCard({
               <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] uppercase tracking-[0.15em] text-[#0f1115]/50 font-medium">
                 <span>{property.location}</span>
                 <span>•</span>
-                <span>{property.beds} {property.beds === 1 ? "Bed" : "Beds"}</span>
+                <span>{formatBedrooms(property.beds)}</span>
                 <span>•</span>
-                <span>{property.baths} {property.baths === 1 ? "Bath" : "Baths"}</span>
+                <span>{property.baths} {t("directory.baths")}</span>
                 <span>•</span>
-                <span>{formatSqft(property.saft)}</span>
+                <span>{formatSqft(property.sqft)}</span>
                 {!isRent && property.tenure && (
                   <>
                     <span>•</span>
@@ -123,7 +124,7 @@ export default function DirectoryFeedCard({
               </div>
 
               <p className="mt-4 text-[#0f1115]/75 text-sm font-light leading-relaxed line-clamp-3 lg:line-clamp-4">
-                {property.description}
+                {localized.description}
               </p>
             </div>
 
@@ -137,7 +138,7 @@ export default function DirectoryFeedCard({
                 CALL
               </a>
               <a
-                href={`mailto:enquiries@verdantproperty.co.uk?subject=Inquiry: ${encodeURIComponent(property.title)}`}
+                href={`mailto:enquiries@verdantproperty.co.uk?subject=Inquiry: ${encodeURIComponent(localized.title)}`}
                 onClick={(e) => e.stopPropagation()}
                 className="flex-1 bg-[#0F1115] border border-[#0F1115] text-center font-semibold uppercase text-white hover:text-[#0F1115] px-4 py-2.5 text-[10px] tracking-widest transition-all duration-300 hover:bg-[#9C8466] hover:border-[#9C8466] cursor-pointer"
               >
@@ -163,8 +164,8 @@ export default function DirectoryFeedCard({
       <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE7E2]">
         <Link href={`/properties/${baseId}`} className="block h-full w-full cursor-pointer">
           <Image
-            src={property.imageUrl}
-            alt={property.title}
+            src={getPropertyImageUrl(property)}
+            alt={localized.title}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -200,7 +201,7 @@ export default function DirectoryFeedCard({
       <div className="mt-4">
         <Link href={`/properties/${baseId}`} className="block hover:opacity-80 transition-opacity cursor-pointer">
           <h3 className="font-serif text-xl text-[#0f1115] font-light leading-tight tracking-wide hover:text-[#9C8466] transition-colors">
-            {property.title}
+            {localized.title}
           </h3>
         </Link>
         <p className="mt-1.5 font-serif text-base text-[#0f1115] font-medium tracking-wide">

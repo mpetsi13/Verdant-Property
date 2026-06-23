@@ -1,59 +1,79 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "@/context/LocaleContext";
+import { properties, getPropertyImageUrl } from "@/lib/properties";
+
+const SEARCHES = [
+  {
+    labelKey: "popular.studio",
+    href: "/properties?mode=rent&beds=studio",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-001") ?? { imageUrl: "" }),
+  },
+  {
+    labelKey: "popular.twoBed",
+    href: "/properties?mode=buy&beds=2",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-006") ?? { imageUrl: "" }),
+  },
+  {
+    labelKey: "popular.threeBed",
+    href: "/properties?mode=rent&beds=3",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-008") ?? { imageUrl: "" }),
+  },
+  {
+    labelKey: "popular.fiveBed",
+    href: "/properties?mode=buy&beds=5",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-012") ?? { imageUrl: "" }),
+  },
+  {
+    labelKey: "popular.twoBed",
+    href: "/properties?mode=rent&beds=2",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-004") ?? { imageUrl: "" }),
+  },
+  {
+    labelKey: "popular.threeBed",
+    href: "/properties?mode=buy&beds=3",
+    imageUrl: getPropertyImageUrl(properties.find((p) => p.id === "vp-010") ?? { imageUrl: "" }),
+  },
+];
 
 export default function PopularSearches() {
+  const { t } = useTranslations();
+
   return (
-    <section className="w-full bg-[#EAE7E2]/30 py-20 px-6 lg:px-8 border-b border-[#0f1115]/10">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Header */}
-        <h2 className="font-serif text-2xl lg:text-3xl text-[#0f1115] font-light mb-10">
-          Popular Rental Searches
+    <section className="w-full border-b border-charcoal/10 bg-ivory/30 px-6 py-20 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-10 font-serif text-2xl font-light text-charcoal lg:text-3xl">
+          {t("popular.title")}
         </h2>
 
-        {/* Template Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Card 1 */}
-          <Link 
-            href="/properties?mode=rent"
-            className="group bg-[#F4F2EE]/50 border border-[#0f1115]/10 hover:border-[#9C8466] hover:bg-white/80 p-8 rounded-sm flex flex-col justify-between min-h-[140px] transition-all duration-300 cursor-pointer"
-          >
-            <h3 className="font-serif text-lg font-semibold text-[#0f1115] leading-tight">
-              2 Bedroom House
-            </h3>
-            <span className="text-[10px] uppercase tracking-widest text-[#0f1115]/60 group-hover:text-[#9C8466] font-semibold mt-6 transition-colors inline-block w-fit">
-              Explore Listings &rarr;
-            </span>
-          </Link>
-
-          {/* Card 2 */}
-          <Link 
-            href="/properties?mode=rent"
-            className="group bg-[#F4F2EE]/50 border border-[#0f1115]/10 hover:border-[#9C8466] hover:bg-white/80 p-8 rounded-sm flex flex-col justify-between min-h-[140px] transition-all duration-300 cursor-pointer"
-          >
-            <h3 className="font-serif text-lg font-semibold text-[#0f1115] leading-tight">
-              3 Bedroom House
-            </h3>
-            <span className="text-[10px] uppercase tracking-widest text-[#0f1115]/60 group-hover:text-[#9C8466] font-semibold mt-6 transition-colors inline-block w-fit">
-              Explore Listings &rarr;
-            </span>
-          </Link>
-
-          {/* Card 3 */}
-          <Link 
-            href="/properties?mode=rent"
-            className="group bg-[#F4F2EE]/50 border border-[#0f1115]/10 hover:border-[#9C8466] hover:bg-white/80 p-8 rounded-sm flex flex-col justify-between min-h-[140px] transition-all duration-300 cursor-pointer"
-          >
-            <h3 className="font-serif text-lg font-semibold text-[#0f1115] leading-tight">
-              4 Bedroom Family Home
-            </h3>
-            <span className="text-[10px] uppercase tracking-widest text-[#0f1115]/60 group-hover:text-[#9C8466] font-semibold mt-6 transition-colors inline-block w-fit">
-              Explore Listings &rarr;
-            </span>
-          </Link>
-
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {SEARCHES.map((item, index) => (
+            <Link
+              key={`${item.href}-${index}`}
+              href={item.href}
+              className="group flex min-h-[220px] cursor-pointer flex-col overflow-hidden rounded-sm border border-charcoal/10 bg-alabaster/50 transition-all duration-300 hover:border-gold hover:bg-white/80"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-ivory">
+                <Image
+                  src={item.imageUrl}
+                  alt={t(item.labelKey)}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <h3 className="font-serif text-lg font-semibold leading-tight text-charcoal">
+                  {t(item.labelKey)}
+                </h3>
+                <span className="mt-4 inline-block w-fit text-[10px] font-semibold uppercase tracking-widest text-charcoal/60 transition-colors group-hover:text-gold">
+                  {t("popular.explore")} &rarr;
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

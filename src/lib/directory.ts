@@ -2,22 +2,25 @@ import type { Property } from "@/types/property";
 
 export type PriceRangeFilter =
   | "any"
-  | "under_3m"
-  | "3m_5m"
-  | "5m_10m"
-  | "over_10m"
-  | "under_5k"
-  | "5k_10k"
-  | "over_10k";
+  | "under_250k"
+  | "250k_500k"
+  | "500k_1m"
+  | "over_1m"
+  | "under_1500"
+  | "1500_2500"
+  | "2500_4000"
+  | "over_4000";
 
-export type BedroomFilter = "any" | "4" | "5" | "6" | "7";
+export type BedroomFilter = "any" | "studio" | "2" | "3" | "5";
 
 export type PropertyTypeFilter =
   | "all"
-  | "house"
-  | "townhouse"
-  | "penthouse"
-  | "manor";
+  | "flat"
+  | "terraced"
+  | "semi-detached"
+  | "detached"
+  | "maisonette"
+  | "townhouse";
 
 export type SortOption =
   | "price_desc"
@@ -39,58 +42,51 @@ export const DEFAULT_DIRECTORY_FILTERS: DirectoryFilters = {
   sort: "price_desc",
 };
 
-export interface MapPosition {
-  top: string;
-  left: string;
-}
-
-const MAP_POSITIONS: Record<string, MapPosition> = {
-  "vp-001": { top: "38%", left: "44%" },
-  "vp-002": { top: "52%", left: "42%" },
-  "vp-003": { top: "46%", left: "50%" },
-  "vp-004": { top: "62%", left: "28%" },
-  "vp-005": { top: "58%", left: "36%" },
-  "vp-006": { top: "32%", left: "48%" },
-};
-
-function inferPropertyType(property: Property): PropertyTypeFilter {
-  const title = property.title.toLowerCase();
-  if (title.includes("penthouse")) return "penthouse";
-  if (title.includes("townhouse")) return "townhouse";
-  if (title.includes("manor")) return "manor";
-  return "house";
-}
-
-function matchesPriceRange(price: number, range: PriceRangeFilter, isRent: boolean): boolean {
+function matchesPriceRange(
+  price: number,
+  range: PriceRangeFilter,
+  isRent: boolean,
+): boolean {
   if (range === "any") return true;
   if (isRent) {
     switch (range) {
-      case "under_5k":
-        return price < 5000;
-      case "5k_10k":
-        return price >= 5000 && price <= 10000;
-      case "over_10k":
-        return price > 10000;
-      default:
-        return true;
-    }
-  } else {
-    switch (range) {
-      case "under_3m":
-        return price < 3000000;
-      case "3m_5m":
-        return price >= 3000000 && price <= 5000000;
-      case "5m_10m":
-        return price > 5000000 && price <= 10000000;
-      case "over_10m":
-        return price > 10000000;
+      case "under_1500":
+        return price < 1500;
+      case "1500_2500":
+        return price >= 1500 && price <= 2500;
+      case "2500_4000":
+        return price > 2500 && price <= 4000;
+      case "over_4000":
+        return price > 4000;
       default:
         return true;
     }
   }
+  switch (range) {
+    case "under_250k":
+      return price < 250000;
+    case "250k_500k":
+      return price >= 250000 && price <= 500000;
+    case "500k_1m":
+      return price > 500000 && price <= 1000000;
+    case "over_1m":
+      return price > 1000000;
+    default:
+      return true;
+  }
 }
 
-function sortProperties(list: Property[], sort: SortOption, isRent: boolean): Property[] {
+function matchesBedrooms(property: Property, filter: BedroomFilter): boolean {
+  if (filter === "any") return true;
+  if (filter === "studio") return property.beds === 0;
+  return property.beds >= Number(filter);
+}
+
+function sortProperties(
+  list: Property[],
+  sort: SortOption,
+  isRent: boolean,
+): Property[] {
   const sorted = [...list];
   switch (sort) {
     case "price_desc":
@@ -115,38 +111,31 @@ function sortProperties(list: Property[], sort: SortOption, isRent: boolean): Pr
 export function filterDirectoryProperties(
   properties: Property[],
   filters: DirectoryFilters,
-  isRent: boolean = false
+  isRent: boolean = false,
 ): Property[] {
   const filtered = properties.filter((property) => {
+    if (property.listingMode !== (isRent ? "rent" : "buy")) {
+      return false;
+    }
+
     const targetPrice = isRent ? property.rentMonthly : property.price;
     if (!matchesPriceRange(targetPrice, filters.priceRange, isRent)) {
       return false;
     }
 
-    if (filters.bedrooms !== "any") {
-      const minBeds = Number(filters.bedrooms);
-      if (property.beds < minBeds) {
-        return false;
-      }
+    if (!matchesBedrooms(property, filters.bedrooms)) {
+      return false;
     }
 
-    if (filters.propertyType !== "all") {
-      if (inferPropertyType(property) !== filters.propertyType) {
-        return false;
-      }
+    if (
+      filters.propertyType !== "all" &&
+      property.propertyType !== filters.propertyType
+    ) {
+      return false;
     }
 
     return true;
   });
 
   return sortProperties(filtered, filters.sort, isRent);
-}
-
-export function getMapPosition(propertyId: string): MapPosition {
-  return (
-    MAP_POSITIONS[propertyId] ?? {
-      top: `${20 + (propertyId.charCodeAt(3) % 60)}%`,
-      left: `${25 + (propertyId.charCodeAt(4) % 50)}%`,
-    }
-  );
 }

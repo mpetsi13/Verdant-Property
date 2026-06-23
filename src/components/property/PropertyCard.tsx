@@ -2,18 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useFormat, useLanguage, useTranslations } from "@/context/LocaleContext";
 import { useShortlist } from "@/context/ShortlistContext";
-import {
-  formatPrice,
-  formatRentRates,
-  formatSqft,
-  formatStatus,
-} from "@/lib/format";
+import { getLocalizedProperty, getPropertyImageUrl } from "@/lib/properties";
 import type { Property } from "@/types/property";
 
 interface PropertyCardProps {
   property: Property;
   columns?: 2 | 3 | 4;
+  isRent?: boolean;
 }
 
 const imageSizes: Record<2 | 3 | 4, string> = {
@@ -25,9 +22,19 @@ const imageSizes: Record<2 | 3 | 4, string> = {
 export default function PropertyCard({
   property,
   columns = 3,
+  isRent = property.listingMode === "rent",
 }: PropertyCardProps) {
+  const { language } = useLanguage();
+  const { t } = useTranslations();
+  const { formatPrice, formatRentRates, formatSqft, formatStatus, formatBedrooms } =
+    useFormat();
+  const localized = getLocalizedProperty(property, language);
   const { isShortlisted, toggleShortlist } = useShortlist();
   const shortlisted = isShortlisted(property.id);
+
+  const priceDisplay = isRent
+    ? formatRentRates(property.rentMonthly)
+    : formatPrice(property.price);
 
   return (
     <article className="group">
@@ -35,8 +42,8 @@ export default function PropertyCard({
         <Link href={`/properties/${property.id}`} className="block cursor-pointer">
           <div className="relative aspect-[4/3] overflow-hidden bg-[#EAE7E2]">
             <Image
-              src={property.imageUrl}
-              alt={property.title}
+              src={getPropertyImageUrl(property)}
+              alt={localized.title}
               fill
               sizes={imageSizes[columns]}
               className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
@@ -61,24 +68,21 @@ export default function PropertyCard({
             checked={shortlisted}
             onChange={() => toggleShortlist(property.id)}
             className="h-3.5 w-3.5 accent-[#0f1115]"
-            aria-label={`Compare ${property.title}`}
+            aria-label={`${t("directory.compare")} ${localized.title}`}
           />
-          Compare
+          {t("directory.compare")}
         </label>
       </div>
       <Link href={`/properties/${property.id}`} className="block pt-5 cursor-pointer">
         <p className="text-xs uppercase tracking-[0.15em] text-[#0f1115]/50 font-medium">
-          {formatPrice(property.price)}
+          {priceDisplay}
         </p>
         <h3 className="mt-2 font-serif text-lg text-[#0f1115] lg:text-xl group-hover:text-[#9C8466] transition-colors leading-tight">
-          {property.title}
+          {localized.title}
         </h3>
-        <p className="mt-2 text-xs text-[#0f1115]/70 font-light">
-          {formatRentRates(property.rentMonthly)}
-        </p>
         <p className="mt-2 text-sm text-[#0f1115]/60 font-light">
-          {property.beds} beds &bull; {property.baths} baths &bull;{" "}
-          {formatSqft(property.saft)}
+          {property.location} &bull; {formatBedrooms(property.beds)} &bull;{" "}
+          {property.baths} {t("directory.baths")} &bull; {formatSqft(property.sqft)}
         </p>
       </Link>
     </article>
